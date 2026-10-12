@@ -87,6 +87,18 @@ class _CreateFamilyTabState extends State<_CreateFamilyTab> {
   int _colorValue = 0xFF5C6BC0;
 
   @override
+  void initState() {
+    super.initState();
+    // Pre-fill the name from the signed-in account (Sign in with Apple / Google
+    // already provide it). App Store guideline 4 requires reusing the name the
+    // Authentication Services framework supplies rather than asking for it again.
+    final displayName = context.read<ap.AuthProvider>().user?.displayName;
+    if (displayName != null && displayName.trim().isNotEmpty) {
+      _myNameCtrl.text = displayName.trim();
+    }
+  }
+
+  @override
   void dispose() {
     _familyNameCtrl.dispose();
     _myNameCtrl.dispose();
