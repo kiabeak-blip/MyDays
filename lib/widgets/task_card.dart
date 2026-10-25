@@ -12,7 +12,6 @@ class TaskCard extends StatelessWidget {
   final Map<String, bool> displayCompletions;
   final DateTime date;
   final void Function(String memberId) onToggle;
-  final void Function(String subtaskId) onToggleSubtask;
   final VoidCallback onDelete;
   final VoidCallback onEdit;
   final VoidCallback onDuplicate;
@@ -24,7 +23,6 @@ class TaskCard extends StatelessWidget {
     required this.displayCompletions,
     required this.date,
     required this.onToggle,
-    required this.onToggleSubtask,
     required this.onDelete,
     required this.onEdit,
     required this.onDuplicate,
@@ -125,20 +123,54 @@ class TaskCard extends StatelessWidget {
                         ),
                       ),
                     ],
-                    // Subtask checkboxes
+                    // Subtasks: read-only on the family board. Each member ticks
+                    // their own steps in their personal view (Members tab), so
+                    // here we just list the steps and show per-member progress.
                     if (task.subtasks.isNotEmpty) ...[
                       const SizedBox(height: 6),
-                      ...task.subtasks.map((s) => _SubtaskRow(
-                            subtask: s,
-                            done: task.isSubtaskDoneForDate(s.id, date),
-                            onToggle: () => onToggleSubtask(s.id),
-                          )),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${task.subtasksDoneCountForDate(date)}/${task.subtasks.length} steps done',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: cs.onSurfaceVariant,
+                      ...task.subtasks.map((s) => Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 1),
+                            child: Row(
+                              children: [
+                                Icon(Icons.circle,
+                                    size: 5, color: cs.onSurfaceVariant),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    s.title,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(color: cs.onSurfaceVariant),
+                                  ),
+                                ),
+                              ],
                             ),
+                          )),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 2,
+                        children: assignedMembers.map((m) {
+                          final done =
+                              task.subtasksDoneCountForDate(date, m.id);
+                          final total = task.subtasks.length;
+                          final allDone = done == total;
+                          return Text(
+                            '${m.emoji} ${m.name} $done/$total',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall
+                                ?.copyWith(
+                                  color: allDone
+                                      ? Colors.green.shade600
+                                      : cs.onSurfaceVariant,
+                                  fontWeight: allDone
+                                      ? FontWeight.w600
+                                      : FontWeight.normal,
+                                ),
+                          );
+                        }).toList(),
                       ),
                     ],
                     // Member chips
@@ -212,52 +244,6 @@ class TaskCard extends StatelessWidget {
                 title: Text(l.noActionsAvailable),
                 subtitle: Text(l.askParentToEdit),
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ── Subtask row ───────────────────────────────────────────────────────────
-
-class _SubtaskRow extends StatelessWidget {
-  final SubTask subtask;
-  final bool done;
-  final VoidCallback onToggle;
-
-  const _SubtaskRow({
-    required this.subtask,
-    required this.done,
-    required this.onToggle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return InkWell(
-      onTap: onToggle,
-      borderRadius: BorderRadius.circular(6),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(
-          children: [
-            Icon(
-              done ? Icons.check_box : Icons.check_box_outline_blank,
-              size: 18,
-              color: done ? cs.primary : cs.onSurfaceVariant,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                subtask.title,
-                style: TextStyle(
-                  fontSize: 13,
-                  decoration: done ? TextDecoration.lineThrough : null,
-                  color: done ? cs.onSurfaceVariant : cs.onSurface,
-                ),
-              ),
-            ),
           ],
         ),
       ),

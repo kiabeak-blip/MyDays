@@ -136,8 +136,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   members: provider.members,
                   onToggle: (tid, mid) =>
                       provider.toggleCompletion(tid, mid, date: _selectedDay),
-                  onToggleSubtask: (tid, sid) =>
-                      provider.toggleSubtask(tid, sid),
                   onDelete: (tid) => provider.deleteTask(tid),
                   onEdit: (t) => _pushForm(context, task: t),
                   onDuplicate: (t) => _duplicateTask(context, t),
@@ -153,8 +151,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   members: provider.members,
                   onToggle: (tid, mid) =>
                       provider.toggleCompletion(tid, mid),
-                  onToggleSubtask: (tid, sid) =>
-                      provider.toggleSubtask(tid, sid),
                   onDelete: (tid) => provider.deleteTask(tid),
                   onEdit: (t) => _pushForm(context, task: t),
                   onDuplicate: (t) => _duplicateTask(context, t),
@@ -304,7 +300,6 @@ class _Section extends StatelessWidget {
   final DateTime date;
   final List members;
   final void Function(String, String) onToggle;
-  final void Function(String, String) onToggleSubtask;
   final void Function(String) onDelete;
   final void Function(Task) onEdit;
   final void Function(Task) onDuplicate;
@@ -318,7 +313,6 @@ class _Section extends StatelessWidget {
     required this.date,
     required this.members,
     required this.onToggle,
-    required this.onToggleSubtask,
     required this.onDelete,
     required this.onEdit,
     required this.onDuplicate,
@@ -389,7 +383,6 @@ class _Section extends StatelessWidget {
               displayCompletions: t.completionsForDate(date),
               date: date,
               onToggle: (mid) => onToggle(t.id, mid),
-              onToggleSubtask: (sid) => onToggleSubtask(t.id, sid),
               onDelete: () => onDelete(t.id),
               onEdit: () => onEdit(t),
               onDuplicate: () => onDuplicate(t),

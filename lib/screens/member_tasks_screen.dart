@@ -305,7 +305,8 @@ class _TaskRowState extends State<_TaskRow> {
         widget.task.completionsForDate(widget.date)[widget.member.id] == true;
     final cs = Theme.of(context).colorScheme;
     final hasSubtasks = widget.task.subtasks.isNotEmpty;
-    final doneSteps = widget.task.subtasksDoneCountForDate(widget.date);
+    final doneSteps =
+        widget.task.subtasksDoneCountForDate(widget.date, widget.member.id);
     final totalSteps = widget.task.subtasks.length;
 
     return Padding(
@@ -462,11 +463,12 @@ class _TaskRowState extends State<_TaskRow> {
                   color: cs.outlineVariant.withValues(alpha: 0.5)),
               ...widget.task.subtasks.map((s) => _SubtaskTile(
                     subtask: s,
-                    done: widget.task.isSubtaskDoneForDate(s.id, widget.date),
+                    done: widget.task
+                        .isSubtaskDoneForDate(s.id, widget.date, widget.member.id),
                     color: color,
-                    onToggle: () => context
-                        .read<AppProvider>()
-                        .toggleSubtask(widget.task.id, s.id, date: widget.date),
+                    onToggle: () => context.read<AppProvider>().toggleSubtask(
+                        widget.task.id, s.id, widget.member.id,
+                        date: widget.date),
                   )),
               // Footer: progress + edit link
               Padding(

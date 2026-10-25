@@ -206,16 +206,14 @@ class AppProvider extends ChangeNotifier {
     await _svc.setTask(_familyId!, updated);
   }
 
-  Future<void> toggleSubtask(String taskId, String subtaskId,
+  Future<void> toggleSubtask(String taskId, String subtaskId, String memberId,
       {DateTime? date}) async {
     if (_familyId == null) return;
     final idx = _tasks.indexWhere((t) => t.id == taskId);
     if (idx == -1) return;
     final task = _tasks[idx];
     final d = date ?? DateTime.now();
-    final key = task.isRecurring
-        ? '${subtaskId}_${Task.dateKey(d)}'
-        : subtaskId;
+    final key = task.subtaskKeyFor(subtaskId, d, memberId);
     final current = task.subtaskCompletions[key] ?? false;
     final newCompletions = Map<String, bool>.from(task.subtaskCompletions)
       ..[key] = !current;

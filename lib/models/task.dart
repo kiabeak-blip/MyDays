@@ -112,15 +112,20 @@ class Task {
   int get completedCount =>
       memberIds.where((id) => completions[id] == true).length;
 
-  // Per-date subtask helpers
-  String _subtaskKey(String subtaskId, DateTime date) =>
-      isRecurring ? '${subtaskId}_${dateKey(date)}' : subtaskId;
+  // Per-member, per-date subtask helpers. The key includes the memberId so each
+  // assigned member has their own subtask completion — two kids on the same task
+  // no longer share ticks. (memberIds/subtaskIds are UUIDs, so '__' is a safe
+  // separator that can't collide.)
+  String subtaskKeyFor(String subtaskId, DateTime date, String memberId) =>
+      isRecurring
+          ? '${memberId}__${subtaskId}_${dateKey(date)}'
+          : '${memberId}__$subtaskId';
 
-  bool isSubtaskDoneForDate(String subtaskId, DateTime date) =>
-      subtaskCompletions[_subtaskKey(subtaskId, date)] ?? false;
+  bool isSubtaskDoneForDate(String subtaskId, DateTime date, String memberId) =>
+      subtaskCompletions[subtaskKeyFor(subtaskId, date, memberId)] ?? false;
 
-  int subtasksDoneCountForDate(DateTime date) =>
-      subtasks.where((s) => isSubtaskDoneForDate(s.id, date)).length;
+  int subtasksDoneCountForDate(DateTime date, String memberId) =>
+      subtasks.where((s) => isSubtaskDoneForDate(s.id, date, memberId)).length;
 
   // Legacy (kept for backward compat)
   int get subtaskDoneCount => subtasks.where((s) => s.completed).length;

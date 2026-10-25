@@ -162,8 +162,6 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                             onToggle: (mid) => provider.toggleCompletion(
                                 task.id, mid,
                                 date: DateTime.now()),
-                            onToggleSubtask: (sid) =>
-                                provider.toggleSubtask(task.id, sid, date: DateTime.now()),
                             onDelete: () => provider.deleteTask(task.id),
                             onEdit: () => Navigator.push(
                               context,
