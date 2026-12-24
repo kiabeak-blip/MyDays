@@ -12,7 +12,15 @@ enum AuthStatus { loading, unauthenticated, noFamily, ready }
 class AuthProvider extends ChangeNotifier {
   final _auth = FirebaseAuth.instance;
   final _svc = FirebaseService();
-  final GoogleSignIn? _googleSignIn = kIsWeb ? null : GoogleSignIn();
+  // serverClientId = the Firebase project's Web OAuth client (type 3 in
+  // google-services.json). Without it the Android native sign-in returns a null
+  // idToken and signInWithCredential fails, so Google login breaks on every build.
+  final GoogleSignIn? _googleSignIn = kIsWeb
+      ? null
+      : GoogleSignIn(
+          serverClientId:
+              '548762911232-f54ur09smeakho1kgce9bepnj3suff7p.apps.googleusercontent.com',
+        );
 
   AuthStatus _status = AuthStatus.loading;
   User? _user;
