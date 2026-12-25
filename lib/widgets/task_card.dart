@@ -31,12 +31,19 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final auth = context.watch<ap.AuthProvider>();
     final assignedMembers =
         members.where((m) => task.memberIds.contains(m.id)).toList();
+    // A non-parent member sees only their own completion, not the whole family's.
+    final visibleMembers = auth.isParent
+        ? assignedMembers
+        : assignedMembers.where((m) => m.id == auth.memberId).toList();
     final completedCount =
         task.memberIds.where((id) => displayCompletions[id] == true).length;
-    final isFullyDone = task.memberIds.isNotEmpty &&
-        task.memberIds.every((id) => displayCompletions[id] == true);
+    final isFullyDone = auth.isParent
+        ? (task.memberIds.isNotEmpty &&
+            task.memberIds.every((id) => displayCompletions[id] == true))
+        : (auth.memberId != null && displayCompletions[auth.memberId] == true);
     final hasIcon = task.iconEmoji.isNotEmpty;
 
     return Card(
@@ -93,7 +100,7 @@ class TaskCard extends StatelessWidget {
                                 ),
                           ),
                         ),
-                        if (task.memberIds.isNotEmpty)
+                        if (auth.isParent && task.memberIds.isNotEmpty)
                           Text(
                             '$completedCount/${task.memberIds.length}',
                             style: Theme.of(context)
@@ -151,7 +158,7 @@ class TaskCard extends StatelessWidget {
                       Wrap(
                         spacing: 10,
                         runSpacing: 2,
-                        children: assignedMembers.map((m) {
+                        children: visibleMembers.map((m) {
                           final done =
                               task.subtasksDoneCountForDate(date, m.id);
                           final total = task.subtasks.length;
@@ -174,12 +181,12 @@ class TaskCard extends StatelessWidget {
                       ),
                     ],
                     // Member chips
-                    if (assignedMembers.isNotEmpty) ...[
+                    if (visibleMembers.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       Wrap(
                         spacing: 6,
                         runSpacing: 6,
-                        children: assignedMembers
+                        children: visibleMembers
                             .map((m) => _MemberChip(
                                   member: m,
                                   done: displayCompletions[m.id] == true,
