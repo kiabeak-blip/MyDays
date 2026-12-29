@@ -1133,6 +1133,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong:'**
   String get somethingWrong;
+
+  /// No description provided for @recurDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'🔁 Daily — from {date}'**
+  String recurDaily(Object date);
+
+  /// No description provided for @recurAltDay.
+  ///
+  /// In en, this message translates to:
+  /// **'🔁 Every other day — from {date}'**
+  String recurAltDay(Object date);
+
+  /// No description provided for @recurWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'🔁 Mon–Fri — from {date}'**
+  String recurWeekdays(Object date);
+
+  /// No description provided for @recurWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'🔁 Weekly ({day})'**
+  String recurWeekly(Object day);
+
+  /// No description provided for @recurringLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurringLabel;
+
+  /// No description provided for @weekRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Week: {start} – {end}'**
+  String weekRange(Object start, Object end);
+
+  /// No description provided for @customDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom days'**
+  String get customDays;
+
+  /// No description provided for @customDatesList.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom: {dates}'**
+  String customDatesList(Object dates);
+
+  /// No description provided for @plusMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String plusMore(int count);
 }
 
 class _AppLocalizationsDelegate

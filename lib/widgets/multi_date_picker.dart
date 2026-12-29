@@ -102,7 +102,7 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
                     .map((d) => Padding(
                           padding: const EdgeInsets.only(right: 6),
                           child: Chip(
-                            label: Text(DateFormat('MMM d').format(d),
+                            label: Text(DateFormat('MMM d', AppLocalizations.of(context)!.localeName).format(d),
                                 style: const TextStyle(fontSize: 12)),
                             backgroundColor: cs.primaryContainer,
                             labelStyle:

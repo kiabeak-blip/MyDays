@@ -564,4 +564,45 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get somethingWrong => 'Något gick fel:';
+
+  @override
+  String recurDaily(Object date) {
+    return '🔁 Dagligen — från $date';
+  }
+
+  @override
+  String recurAltDay(Object date) {
+    return '🔁 Varannan dag — från $date';
+  }
+
+  @override
+  String recurWeekdays(Object date) {
+    return '🔁 Mån–fre — från $date';
+  }
+
+  @override
+  String recurWeekly(Object day) {
+    return '🔁 Varje vecka ($day)';
+  }
+
+  @override
+  String get recurringLabel => 'Återkommande';
+
+  @override
+  String weekRange(Object start, Object end) {
+    return 'Vecka: $start – $end';
+  }
+
+  @override
+  String get customDays => 'Anpassade dagar';
+
+  @override
+  String customDatesList(Object dates) {
+    return 'Anpassat: $dates';
+  }
+
+  @override
+  String plusMore(int count) {
+    return '+$count till';
+  }
 }

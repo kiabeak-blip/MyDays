@@ -226,5 +226,22 @@
   "resetLinkSent": "Reset link sent! Check your email.",
 
   "apiKeyLabel": "API key",
-  "somethingWrong": "Something went wrong:"
+  "somethingWrong": "Something went wrong:",
+
+  "recurDaily": "🔁 Daily — from {date}",
+  "@recurDaily": { "placeholders": { "date": {} } },
+  "recurAltDay": "🔁 Every other day — from {date}",
+  "@recurAltDay": { "placeholders": { "date": {} } },
+  "recurWeekdays": "🔁 Mon–Fri — from {date}",
+  "@recurWeekdays": { "placeholders": { "date": {} } },
+  "recurWeekly": "🔁 Weekly ({day})",
+  "@recurWeekly": { "placeholders": { "day": {} } },
+  "recurringLabel": "Recurring",
+  "weekRange": "Week: {start} – {end}",
+  "@weekRange": { "placeholders": { "start": {}, "end": {} } },
+  "customDays": "Custom days",
+  "customDatesList": "Custom: {dates}",
+  "@customDatesList": { "placeholders": { "dates": {} } },
+  "plusMore": "+{count} more",
+  "@plusMore": { "placeholders": { "count": { "type": "int" } } }
 }

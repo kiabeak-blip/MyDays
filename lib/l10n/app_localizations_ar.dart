@@ -561,4 +561,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get somethingWrong => 'حدث خطأ ما:';
+
+  @override
+  String recurDaily(Object date) {
+    return '🔁 يوميًا — من $date';
+  }
+
+  @override
+  String recurAltDay(Object date) {
+    return '🔁 كل يومين — من $date';
+  }
+
+  @override
+  String recurWeekdays(Object date) {
+    return '🔁 الإثنين–الجمعة — من $date';
+  }
+
+  @override
+  String recurWeekly(Object day) {
+    return '🔁 أسبوعيًا ($day)';
+  }
+
+  @override
+  String get recurringLabel => 'متكرر';
+
+  @override
+  String weekRange(Object start, Object end) {
+    return 'الأسبوع: $start – $end';
+  }
+
+  @override
+  String get customDays => 'أيام مخصصة';
+
+  @override
+  String customDatesList(Object dates) {
+    return 'مخصص: $dates';
+  }
+
+  @override
+  String plusMore(int count) {
+    return '+$count أخرى';
+  }
 }

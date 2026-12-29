@@ -132,7 +132,7 @@ class _MemberTasksScreenState extends State<MemberTasksScreen> {
                                     ? AppLocalizations.of(context)!.yesterday
                                     : _isTomorrow
                                         ? AppLocalizations.of(context)!.tomorrow
-                                        : DateFormat('EEEE')
+                                        : DateFormat('EEEE', AppLocalizations.of(context)!.localeName)
                                             .format(_date),
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
@@ -140,7 +140,7 @@ class _MemberTasksScreenState extends State<MemberTasksScreen> {
                             ),
                           ),
                           Text(
-                            DateFormat('MMMM d, yyyy').format(_date),
+                            DateFormat('MMMM d, yyyy', AppLocalizations.of(context)!.localeName).format(_date),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall

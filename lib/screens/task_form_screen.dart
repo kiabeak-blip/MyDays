@@ -83,6 +83,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     final provider = context.watch<AppProvider>();
     final cs = Theme.of(context).colorScheme;
     final l = AppLocalizations.of(context)!;
+    final loc = Localizations.localeOf(context).languageCode;
 
     return Scaffold(
       appBar: AppBar(
@@ -271,7 +272,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 leading: Icon(Icons.today, color: cs.primary),
                 title: Text(l.startsFrom),
                 subtitle: Text(
-                  DateFormat('EEEE, MMMM d, yyyy').format(_referenceDate),
+                  DateFormat('EEEE, MMMM d, yyyy', loc).format(_referenceDate),
                   style: TextStyle(
                       color: cs.primary, fontWeight: FontWeight.w500),
                 ),
@@ -607,7 +608,7 @@ class _CustomDateTile extends StatelessWidget {
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            DateFormat('EEE, MMM d').format(d),
+                            DateFormat('EEE, MMM d', Localizations.localeOf(context).languageCode).format(d),
                             style: TextStyle(
                               fontSize: 12,
                               color: cs.onPrimaryContainer,

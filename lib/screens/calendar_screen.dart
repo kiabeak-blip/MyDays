@@ -48,6 +48,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         .toList();
 
     final l = AppLocalizations.of(context)!;
+    final loc = Localizations.localeOf(context).languageCode;
 
     return Scaffold(
       appBar: AppBar(
@@ -92,8 +93,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           const SizedBox(width: 8),
                           Text(
                             _isToday
-                                ? '${l.today} — ${DateFormat('MMM d').format(_selectedDay)}'
-                                : DateFormat('EEE, MMM d, yyyy')
+                                ? '${l.today} — ${DateFormat('MMM d', loc).format(_selectedDay)}'
+                                : DateFormat('EEE, MMM d, yyyy', loc)
                                     .format(_selectedDay),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
@@ -130,7 +131,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 _Section(
                   title: l.recurringTasks,
-                  subtitle: DateFormat('EEEE, MMM d').format(_selectedDay),
+                  subtitle: DateFormat('EEEE, MMM d', loc).format(_selectedDay),
                   tasks: recurringTasks,
                   date: _selectedDay,
                   members: provider.members,
@@ -145,7 +146,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 _Section(
                   title: l.tasks,
-                  subtitle: DateFormat('EEEE, MMM d').format(_selectedDay),
+                  subtitle: DateFormat('EEEE, MMM d', loc).format(_selectedDay),
                   tasks: oneDayTasks,
                   date: _selectedDay,
                   members: provider.members,

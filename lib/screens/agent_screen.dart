@@ -298,7 +298,7 @@ class _Bubble extends StatelessWidget {
                   style: TextStyle(color: fgColor, fontSize: 14, height: 1.4)),
               const SizedBox(height: 4),
               Text(
-                DateFormat('HH:mm').format(message.time),
+                DateFormat('HH:mm', AppLocalizations.of(context)!.localeName).format(message.time),
                 style: TextStyle(
                     fontSize: 10,
                     color: fgColor.withValues(alpha: 0.55)),

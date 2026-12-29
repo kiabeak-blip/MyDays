@@ -140,7 +140,7 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                               padding:
                                   const EdgeInsets.fromLTRB(16, 12, 16, 0),
                               child: Text(
-                                _groupLabel(task),
+                                _groupLabel(context, task),
                                 style: Theme.of(context)
                                     .textTheme
                                     .labelLarge
@@ -218,33 +218,37 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
   bool isSameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
-  String _groupLabel(Task t) {
+  String _groupLabel(BuildContext context, Task t) {
+    final l = AppLocalizations.of(context)!;
+    final loc = Localizations.localeOf(context).languageCode;
     if (t.isRecurring) {
       return switch (t.recurrence) {
-        RecurrenceType.daily => '🔁 Daily — from ${DateFormat('MMM d').format(t.referenceDate)}',
-        RecurrenceType.everyOtherDay => '🔁 Every other day — from ${DateFormat('MMM d').format(t.referenceDate)}',
-        RecurrenceType.weekdays => '🔁 Mon–Fri — from ${DateFormat('MMM d').format(t.referenceDate)}',
-        RecurrenceType.weekly => '🔁 Weekly (${DateFormat('EEEE').format(t.referenceDate)}s)',
-        RecurrenceType.none => 'Recurring',
+        RecurrenceType.daily => l.recurDaily(DateFormat('MMM d', loc).format(t.referenceDate)),
+        RecurrenceType.everyOtherDay => l.recurAltDay(DateFormat('MMM d', loc).format(t.referenceDate)),
+        RecurrenceType.weekdays => l.recurWeekdays(DateFormat('MMM d', loc).format(t.referenceDate)),
+        RecurrenceType.weekly => l.recurWeekly(DateFormat('EEEE', loc).format(t.referenceDate)),
+        RecurrenceType.none => l.recurringLabel,
       };
     }
     switch (t.scope) {
       case TaskScope.day:
-        return DateFormat('EEEE, MMM d, yyyy').format(t.referenceDate);
+        return DateFormat('EEEE, MMM d, yyyy', loc).format(t.referenceDate);
       case TaskScope.week:
         final ws = Task.weekStart(t.referenceDate);
         final we = Task.weekEnd(t.referenceDate);
-        return 'Week: ${DateFormat('MMM d').format(ws)} – ${DateFormat('MMM d, yyyy').format(we)}';
+        return l.weekRange(DateFormat('MMM d', loc).format(ws),
+            DateFormat('MMM d, yyyy', loc).format(we));
       case TaskScope.month:
-        return DateFormat('MMMM yyyy').format(t.referenceDate);
+        return DateFormat('MMMM yyyy', loc).format(t.referenceDate);
       case TaskScope.custom:
         final sorted = List<DateTime>.from(t.customDates)..sort();
-        if (sorted.isEmpty) return 'Custom days';
+        if (sorted.isEmpty) return l.customDays;
         final preview = sorted
             .take(3)
-            .map((d) => DateFormat('MMM d').format(d))
+            .map((d) => DateFormat('MMM d', loc).format(d))
             .join(', ');
-        return 'Custom: $preview${sorted.length > 3 ? ' +${sorted.length - 3} more' : ''}';
+        final extra = sorted.length > 3 ? ' ${l.plusMore(sorted.length - 3)}' : '';
+        return l.customDatesList('$preview$extra');
     }
   }
 

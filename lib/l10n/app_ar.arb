@@ -194,5 +194,15 @@
   "resetLinkSent": "تم إرسال رابط إعادة التعيين! تحقق من بريدك الإلكتروني.",
 
   "apiKeyLabel": "مفتاح API",
-  "somethingWrong": "حدث خطأ ما:"
+  "somethingWrong": "حدث خطأ ما:",
+
+  "recurDaily": "🔁 يوميًا — من {date}",
+  "recurAltDay": "🔁 كل يومين — من {date}",
+  "recurWeekdays": "🔁 الإثنين–الجمعة — من {date}",
+  "recurWeekly": "🔁 أسبوعيًا ({day})",
+  "recurringLabel": "متكرر",
+  "weekRange": "الأسبوع: {start} – {end}",
+  "customDays": "أيام مخصصة",
+  "customDatesList": "مخصص: {dates}",
+  "plusMore": "+{count} أخرى"
 }

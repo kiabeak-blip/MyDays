@@ -194,5 +194,15 @@
   "resetLinkSent": "Återställningslänk skickad! Kolla din e-post.",
 
   "apiKeyLabel": "API-nyckel",
-  "somethingWrong": "Något gick fel:"
+  "somethingWrong": "Något gick fel:",
+
+  "recurDaily": "🔁 Dagligen — från {date}",
+  "recurAltDay": "🔁 Varannan dag — från {date}",
+  "recurWeekdays": "🔁 Mån–fre — från {date}",
+  "recurWeekly": "🔁 Varje vecka ({day})",
+  "recurringLabel": "Återkommande",
+  "weekRange": "Vecka: {start} – {end}",
+  "customDays": "Anpassade dagar",
+  "customDatesList": "Anpassat: {dates}",
+  "plusMore": "+{count} till"
 }

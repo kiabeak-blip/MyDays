@@ -555,4 +555,45 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get somethingWrong => 'የሆነ ችግር ተፈጥሯል፦';
+
+  @override
+  String recurDaily(Object date) {
+    return '🔁 በየቀኑ — ከ$date ጀምሮ';
+  }
+
+  @override
+  String recurAltDay(Object date) {
+    return '🔁 በየሁለት ቀኑ — ከ$date ጀምሮ';
+  }
+
+  @override
+  String recurWeekdays(Object date) {
+    return '🔁 ሰኞ–ዓርብ — ከ$date ጀምሮ';
+  }
+
+  @override
+  String recurWeekly(Object day) {
+    return '🔁 በየሳምንቱ ($day)';
+  }
+
+  @override
+  String get recurringLabel => 'ተደጋጋሚ';
+
+  @override
+  String weekRange(Object start, Object end) {
+    return 'ሳምንት፦ $start – $end';
+  }
+
+  @override
+  String get customDays => 'ብጁ ቀናት';
+
+  @override
+  String customDatesList(Object dates) {
+    return 'ብጁ፦ $dates';
+  }
+
+  @override
+  String plusMore(int count) {
+    return '+$count ተጨማሪ';
+  }
 }

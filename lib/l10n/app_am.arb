@@ -194,5 +194,15 @@
   "resetLinkSent": "የዳግም ማስጀመሪያ አገናኝ ተልኳል! ኢሜይልዎን ያረጋግጡ።",
 
   "apiKeyLabel": "የኤፒአይ ቁልፍ",
-  "somethingWrong": "የሆነ ችግር ተፈጥሯል፦"
+  "somethingWrong": "የሆነ ችግር ተፈጥሯል፦",
+
+  "recurDaily": "🔁 በየቀኑ — ከ{date} ጀምሮ",
+  "recurAltDay": "🔁 በየሁለት ቀኑ — ከ{date} ጀምሮ",
+  "recurWeekdays": "🔁 ሰኞ–ዓርብ — ከ{date} ጀምሮ",
+  "recurWeekly": "🔁 በየሳምንቱ ({day})",
+  "recurringLabel": "ተደጋጋሚ",
+  "weekRange": "ሳምንት፦ {start} – {end}",
+  "customDays": "ብጁ ቀናት",
+  "customDatesList": "ብጁ፦ {dates}",
+  "plusMore": "+{count} ተጨማሪ"
 }

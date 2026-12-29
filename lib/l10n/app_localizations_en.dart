@@ -561,4 +561,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get somethingWrong => 'Something went wrong:';
+
+  @override
+  String recurDaily(Object date) {
+    return '🔁 Daily — from $date';
+  }
+
+  @override
+  String recurAltDay(Object date) {
+    return '🔁 Every other day — from $date';
+  }
+
+  @override
+  String recurWeekdays(Object date) {
+    return '🔁 Mon–Fri — from $date';
+  }
+
+  @override
+  String recurWeekly(Object day) {
+    return '🔁 Weekly ($day)';
+  }
+
+  @override
+  String get recurringLabel => 'Recurring';
+
+  @override
+  String weekRange(Object start, Object end) {
+    return 'Week: $start – $end';
+  }
+
+  @override
+  String get customDays => 'Custom days';
+
+  @override
+  String customDatesList(Object dates) {
+    return 'Custom: $dates';
+  }
+
+  @override
+  String plusMore(int count) {
+    return '+$count more';
+  }
 }
