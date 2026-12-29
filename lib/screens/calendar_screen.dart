@@ -92,7 +92,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           const SizedBox(width: 8),
                           Text(
                             _isToday
-                                ? 'Today — ${DateFormat('MMM d').format(_selectedDay)}'
+                                ? '${l.today} — ${DateFormat('MMM d').format(_selectedDay)}'
                                 : DateFormat('EEE, MMM d, yyyy')
                                     .format(_selectedDay),
                             style: TextStyle(

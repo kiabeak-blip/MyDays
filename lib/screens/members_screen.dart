@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart' as ap;
 import '../widgets/member_avatar.dart';
@@ -165,7 +166,7 @@ class _MemberCard extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
-                                  'Admin',
+                                  AppLocalizations.of(context)!.admin,
                                   style: TextStyle(
                                       fontSize: 10,
                                       color: cs.onPrimaryContainer,

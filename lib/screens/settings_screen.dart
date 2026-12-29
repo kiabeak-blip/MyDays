@@ -26,7 +26,7 @@ class SettingsScreen extends StatelessWidget {
           _SectionHeader(label: l.navSettings),
           ListTile(
             leading: const Icon(Icons.person_outline),
-            title: const Text('Signed in as'),
+            title: Text(l.signedInAs),
             subtitle: Text(auth.user?.email ?? auth.user?.uid ?? '—'),
           ),
           ListTile(
@@ -58,7 +58,7 @@ class SettingsScreen extends StatelessWidget {
           const _LanguageSection(),
 
           // ── Session ───────────────────────────────────────────────────
-          _SectionHeader(label: 'Session'),
+          _SectionHeader(label: l.session),
           ListTile(
             leading: Icon(Icons.logout, color: errorColor),
             title: Text(l.signOut, style: TextStyle(color: errorColor)),
@@ -66,11 +66,11 @@ class SettingsScreen extends StatelessWidget {
           ),
 
           // ── Danger zone ───────────────────────────────────────────────
-          _SectionHeader(label: 'Account'),
+          _SectionHeader(label: l.account),
           ListTile(
             leading: Icon(Icons.delete_forever_outlined, color: errorColor),
-            title: Text('Delete Account', style: TextStyle(color: errorColor)),
-            subtitle: const Text('Permanently remove your account and all data'),
+            title: Text(l.deleteAccount, style: TextStyle(color: errorColor)),
+            subtitle: Text(l.deleteAccountDesc),
             onTap: () => _confirmDeleteAccount(context, auth),
           ),
           const SizedBox(height: 24),
@@ -81,25 +81,23 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _confirmDeleteAccount(
       BuildContext context, ap.AuthProvider auth) async {
+    final l = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete Account'),
-        content: const Text(
-          'This will permanently delete your account and remove you from your family group. '
-          'This action cannot be undone.',
-        ),
+        title: Text(l.deleteAccount),
+        content: Text(l.deleteAccountConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(l.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: Text(l.delete),
           ),
         ],
       ),
@@ -126,8 +124,7 @@ class SettingsScreen extends StatelessWidget {
         final ll = AppLocalizations.of(ctx)!;
         return AlertDialog(
           title: Text(ll.signOut),
-          content: const Text(
-              'You will need to sign in again to access your family data.'),
+          content: Text(ll.signOutConfirm),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -204,6 +201,7 @@ class _AppearanceSection extends StatelessWidget {
     final themeProv = context.watch<ThemeProvider>();
     final members   = context.watch<AppProvider>().members;
     final cs        = Theme.of(context).colorScheme;
+    final l         = AppLocalizations.of(context)!;
 
     final memberThemes = members
         .map((m) => AppTheme(
@@ -225,9 +223,9 @@ class _AppearanceSection extends StatelessWidget {
               Icon(Icons.light_mode_outlined, size: 18,
                   color: cs.onSurfaceVariant),
               const SizedBox(width: 6),
-              Text('Light', style: TextStyle(color: cs.onSurfaceVariant)),
+              Text(l.light, style: TextStyle(color: cs.onSurfaceVariant)),
               Switch(value: themeProv.isDark, onChanged: themeProv.setDark),
-              Text('Dark', style: TextStyle(color: cs.onSurfaceVariant)),
+              Text(l.dark, style: TextStyle(color: cs.onSurfaceVariant)),
               const SizedBox(width: 6),
               Icon(Icons.dark_mode_outlined, size: 18,
                   color: cs.onSurfaceVariant),
@@ -236,7 +234,7 @@ class _AppearanceSection extends StatelessWidget {
           const SizedBox(height: 14),
 
           // Built-in themes
-          Text('Themes',
+          Text(l.themes,
               style: Theme.of(context)
                   .textTheme
                   .labelMedium
@@ -257,7 +255,7 @@ class _AppearanceSection extends StatelessWidget {
           // Member-inspired themes
           if (memberThemes.isNotEmpty) ...[
             const SizedBox(height: 18),
-            Text('Family colours',
+            Text(l.familyColours,
                 style: Theme.of(context)
                     .textTheme
                     .labelMedium
@@ -385,7 +383,7 @@ class _InviteCodeTile extends StatelessWidget {
         final code = snap.data?.inviteCode ?? '——————';
         return ListTile(
           leading: const Icon(Icons.qr_code_outlined),
-          title: const Text('Invite code'),
+          title: Text(AppLocalizations.of(context)!.inviteCode),
           subtitle: Text(
             code,
             style: const TextStyle(
@@ -396,11 +394,13 @@ class _InviteCodeTile extends StatelessWidget {
           ),
           trailing: IconButton(
             icon: const Icon(Icons.copy_outlined),
-            tooltip: 'Copy code',
+            tooltip: AppLocalizations.of(context)!.copyCode,
             onPressed: () {
               Clipboard.setData(ClipboardData(text: code));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Invite code copied!')),
+                SnackBar(
+                    content:
+                        Text(AppLocalizations.of(context)!.inviteCodeCopied)),
               );
             },
           ),

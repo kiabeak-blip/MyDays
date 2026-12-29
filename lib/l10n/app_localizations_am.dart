@@ -130,7 +130,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get daily => 'በየቀኑ';
 
   @override
-  String get altDay => 'ቀን 置ተን ቀን';
+  String get altDay => 'ተለዋጭ ቀን';
 
   @override
   String get monFri => 'ሰኞ – ዓርብ';
@@ -302,6 +302,49 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get signOut => 'ውጣ';
+
+  @override
+  String get signedInAs => 'የገባኸው እንደ';
+
+  @override
+  String get session => 'ክፍለ ጊዜ';
+
+  @override
+  String get account => 'መለያ';
+
+  @override
+  String get deleteAccount => 'መለያ ሰርዝ';
+
+  @override
+  String get deleteAccountDesc => 'መለያዎን እና ሁሉንም ውሂብ እስከመጨረሻው ያስወግዳል';
+
+  @override
+  String get deleteAccountConfirm =>
+      'ይህ መለያዎን እስከመጨረሻው ይሰርዛል እና ከቤተሰብ ቡድንዎ ያስወጣዎታል። ይህ ድርጊት ሊቀለበስ አይችልም።';
+
+  @override
+  String get signOutConfirm => 'የቤተሰብዎን ውሂብ ለማግኘት እንደገና መግባት ያስፈልግዎታል።';
+
+  @override
+  String get light => 'ብርሃን';
+
+  @override
+  String get dark => 'ጨለማ';
+
+  @override
+  String get themes => 'ገጽታዎች';
+
+  @override
+  String get familyColours => 'የቤተሰብ ቀለሞች';
+
+  @override
+  String get copyCode => 'ኮድ ቅዳ';
+
+  @override
+  String get inviteCodeCopied => 'የጥሪ ኮድ ተቀድቷል!';
+
+  @override
+  String get admin => 'አስተዳዳሪ';
 
   @override
   String get assistant => 'ረዳት';

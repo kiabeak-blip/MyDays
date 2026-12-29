@@ -403,7 +403,8 @@ class _TaskRowState extends State<_TaskRow> {
                                         color.withValues(alpha: 0.7)),
                                 const SizedBox(width: 4),
                                 Text(
-                                  '$doneSteps / $totalSteps steps',
+                                  AppLocalizations.of(context)!
+                                      .steps(doneSteps, totalSteps),
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: color.withValues(alpha: 0.85),

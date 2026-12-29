@@ -319,13 +319,15 @@ class _RecurrenceBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const color = Color(0xFF43A047);
+    final l = AppLocalizations.of(context)!;
     final label = switch (recurrence) {
-      RecurrenceType.daily => 'DAILY',
-      RecurrenceType.everyOtherDay => 'ALT DAY',
-      RecurrenceType.weekdays => 'MON–FRI',
-      RecurrenceType.weekly => 'WEEKLY',
+      RecurrenceType.daily => l.daily,
+      RecurrenceType.everyOtherDay => l.altDay,
+      RecurrenceType.weekdays => l.monFri,
+      RecurrenceType.weekly => l.weekly,
       RecurrenceType.none => '',
-    };
+    }
+        .toUpperCase();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(

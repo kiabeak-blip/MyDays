@@ -306,6 +306,50 @@ class AppLocalizationsSv extends AppLocalizations {
   String get signOut => 'Logga ut';
 
   @override
+  String get signedInAs => 'Inloggad som';
+
+  @override
+  String get session => 'Session';
+
+  @override
+  String get account => 'Konto';
+
+  @override
+  String get deleteAccount => 'Radera konto';
+
+  @override
+  String get deleteAccountDesc => 'Ta bort ditt konto och all data permanent';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Detta raderar ditt konto permanent och tar bort dig från din familjegrupp. Åtgärden kan inte ångras.';
+
+  @override
+  String get signOutConfirm =>
+      'Du måste logga in igen för att komma åt din familjs data.';
+
+  @override
+  String get light => 'Ljust';
+
+  @override
+  String get dark => 'Mörkt';
+
+  @override
+  String get themes => 'Teman';
+
+  @override
+  String get familyColours => 'Familjefärger';
+
+  @override
+  String get copyCode => 'Kopiera kod';
+
+  @override
+  String get inviteCodeCopied => 'Inbjudningskod kopierad!';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
   String get assistant => 'Assistent';
 
   @override

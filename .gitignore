@@ -44,3 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 deploy.ps1
+
+# graphify knowledge-graph output (regenerable, not shared)
+graphify-out/

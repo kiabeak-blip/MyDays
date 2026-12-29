@@ -306,6 +306,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
+  String get signedInAs => 'Signed in as';
+
+  @override
+  String get session => 'Session';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountDesc =>
+      'Permanently remove your account and all data';
+
+  @override
+  String get deleteAccountConfirm =>
+      'This will permanently delete your account and remove you from your family group. This action cannot be undone.';
+
+  @override
+  String get signOutConfirm =>
+      'You will need to sign in again to access your family data.';
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get themes => 'Themes';
+
+  @override
+  String get familyColours => 'Family colours';
+
+  @override
+  String get copyCode => 'Copy code';
+
+  @override
+  String get inviteCodeCopied => 'Invite code copied!';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
   String get assistant => 'Assistant';
 
   @override

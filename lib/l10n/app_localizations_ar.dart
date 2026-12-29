@@ -305,6 +305,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOut => 'تسجيل الخروج';
 
   @override
+  String get signedInAs => 'تم تسجيل الدخول باسم';
+
+  @override
+  String get session => 'الجلسة';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountDesc => 'إزالة حسابك وجميع بياناتك نهائيًا';
+
+  @override
+  String get deleteAccountConfirm =>
+      'سيؤدي هذا إلى حذف حسابك نهائيًا وإزالتك من مجموعة عائلتك. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get signOutConfirm =>
+      'ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى بيانات عائلتك.';
+
+  @override
+  String get light => 'فاتح';
+
+  @override
+  String get dark => 'داكن';
+
+  @override
+  String get themes => 'السمات';
+
+  @override
+  String get familyColours => 'ألوان العائلة';
+
+  @override
+  String get copyCode => 'نسخ الرمز';
+
+  @override
+  String get inviteCodeCopied => 'تم نسخ رمز الدعوة!';
+
+  @override
+  String get admin => 'مشرف';
+
+  @override
   String get assistant => 'المساعد';
 
   @override
