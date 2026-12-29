@@ -50,7 +50,8 @@
   "startsFrom": "ይጀምራል",
   "selectDays": "ቀናት ምረጥ",
   "tapToSelectDays": "ልዩ ቀናት ለመምረጥ ይጫኑ",
-  "daysSelected": "{count} ቀን ተመርጧል",
+  "daysSelected": "{count, plural, =1{1 ቀን ተመርጧል} other{{count} ቀናት ተመርጠዋል}}",
+  "doneWithDays": "{count, plural, =1{ተከናውኗል — 1 ቀን} other{ተከናውኗል — {count} ቀናት}}",
 
   "assignToMembers": "ለቤተሰብ አባላት ምደባ",
   "noMembersYet": "እስካሁን ምንም የቤተሰብ አባላት የሉም — ከአባላት ትር ያስገቡ።",
@@ -141,5 +142,57 @@
 
   "tapIconToAdd": "አዶ ለማከል ሳጥኑን ይጫኑ",
   "noActionsAvailable": "ምንም ተግባሮች አይገኙም",
-  "askParentToEdit": "ወላጅ ይዘቶቹን እንዲያስተካክሉ ወይም እንዲሰርዙ ይጠይቁ"
+  "askParentToEdit": "ወላጅ ይዘቶቹን እንዲያስተካክሉ ወይም እንዲሰርዙ ይጠይቁ",
+
+  "familySetup": "የቤተሰብ ዝግጅት",
+  "createNewFamily": "አዲስ ቤተሰብ ይፍጠሩ",
+  "createFamilyDesc": "እርስዎ የቤተሰቡ አስተዳዳሪ ይሆናሉ። የቤተሰብ አባላት በጥሪ ኮድ ይቀላቀላሉ።",
+  "familyNameHint": "ለምሳሌ የእኛ ቤተሰብ",
+  "yourProfile": "የእርስዎ መገለጫ",
+  "yourName": "የእርስዎ ስም",
+  "fillAllFields": "እባክዎ ሁሉንም መስኮች ይሙሉ",
+  "joinExistingFamily": "ነባር ቤተሰብ ይቀላቀሉ",
+  "joinFamilyDesc": "የ6 ቁምፊ የጥሪ ኮድ ከቤተሰቡ አስተዳዳሪ ይጠይቁ።",
+  "lookUp": "ፈልግ",
+  "selectYourProfile": "መገለጫዎን ይምረጡ፦",
+  "noAvailableProfiles": "ምንም ያልተያዘ መገለጫ የለም — መጀመሪያ የቤተሰቡ አስተዳዳሪ አንድ እንዲጨምርልዎ ይጠይቁ።",
+  "enterFullCode": "ሙሉውን የ6 ቁምፊ ኮድ ያስገቡ",
+  "codeNotFound": "ኮድ አልተገኘም። ከአስተዳዳሪዎ ጋር ያረጋግጡ።",
+  "thisIsMe": "ይህ እኔ ነኝ",
+
+  "allTasks": "ሁሉም ተግባሮች",
+  "allScopes": "ሁሉም ዓይነቶች",
+  "allMembers": "ሁሉም አባላት",
+  "noTasksYetCreate": "እስካሁን ምንም ተግባር የለም\nየመጀመሪያውን ለመፍጠር + ይንኩ",
+  "noTasksMatchFilter": "ከማጣሪያው ጋር የሚዛመድ ተግባር የለም",
+  "scopeDay": "ቀን",
+  "scopeCustom": "ብጁ",
+
+  "tapDaysToSelect": "በቀን መቁጠሪያው ላይ ቀናትን ለመምረጥ ይንኩ",
+  "clearAll": "ሁሉንም አጽዳ",
+  "selectAtLeastOneDay": "ቢያንስ አንድ ቀን ይምረጡ",
+
+  "chooseIcon": "አዶ ይምረጡ",
+  "removeIcon": "አዶ አስወግድ",
+  "catBedroom": "መኝታ ክፍል",
+  "catKitchen": "ወጥ ቤት",
+  "catCleaning": "ጽዳት",
+  "catStudy": "ጥናት",
+  "catHealth": "ጤና",
+  "catFunOther": "መዝናኛ እና ሌሎች",
+
+  "noMembersAdd": "እስካሁን ምንም የቤተሰብ አባል የለም\nአንድ ሰው ለመጨመር + ይንኩ",
+  "noMembersEmpty": "እስካሁን ምንም የቤተሰብ አባል የለም",
+  "noTasksToday": "ዛሬ ምንም ተግባር የለም",
+  "allDone": "ሁሉም ተጠናቅቋል! 🎉",
+
+  "appTagline": "የቤተሰብ ተግባር አስተዳዳሪ",
+  "orDivider": "ወይም",
+  "invalidEmail": "ትክክለኛ ኢሜይል ያስገቡ",
+  "passwordTooShort": "ቢያንስ 6 ቁምፊዎች",
+  "resetLinkDesc": "ኢሜይልዎን ያስገቡ፤ የዳግም ማስጀመሪያ አገናኝ እንልካለን።",
+  "resetLinkSent": "የዳግም ማስጀመሪያ አገናኝ ተልኳል! ኢሜይልዎን ያረጋግጡ።",
+
+  "apiKeyLabel": "የኤፒአይ ቁልፍ",
+  "somethingWrong": "የሆነ ችግር ተፈጥሯል፦"
 }

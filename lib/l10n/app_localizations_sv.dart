@@ -150,7 +150,24 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String daysSelected(int count) {
-    return '$count dag vald';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagar valda',
+      one: '1 dag vald',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String doneWithDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Klar — $count dagar',
+      one: 'Klar — 1 dag',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -406,4 +423,145 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get askParentToEdit =>
       'Be en förälder att redigera eller ta bort uppgifter';
+
+  @override
+  String get familySetup => 'Familjeinställning';
+
+  @override
+  String get createNewFamily => 'Skapa en ny familj';
+
+  @override
+  String get createFamilyDesc =>
+      'Du blir familjens admin. Dina familjemedlemmar går med via en inbjudningskod.';
+
+  @override
+  String get familyNameHint => 't.ex. Vår familj';
+
+  @override
+  String get yourProfile => 'Din profil';
+
+  @override
+  String get yourName => 'Ditt namn';
+
+  @override
+  String get fillAllFields => 'Fyll i alla fält';
+
+  @override
+  String get joinExistingFamily => 'Gå med i en befintlig familj';
+
+  @override
+  String get joinFamilyDesc =>
+      'Be familjens admin om den 6-teckens inbjudningskoden.';
+
+  @override
+  String get lookUp => 'Sök upp';
+
+  @override
+  String get selectYourProfile => 'Välj din profil:';
+
+  @override
+  String get noAvailableProfiles =>
+      'Inga lediga profiler — be familjens admin att lägga till en åt dig först.';
+
+  @override
+  String get enterFullCode => 'Ange hela den 6-teckens koden';
+
+  @override
+  String get codeNotFound => 'Koden hittades inte. Kontrollera med din admin.';
+
+  @override
+  String get thisIsMe => 'Det här är jag';
+
+  @override
+  String get allTasks => 'Alla uppgifter';
+
+  @override
+  String get allScopes => 'Alla omfattningar';
+
+  @override
+  String get allMembers => 'Alla medlemmar';
+
+  @override
+  String get noTasksYetCreate =>
+      'Inga uppgifter än\nTryck på + för att skapa den första';
+
+  @override
+  String get noTasksMatchFilter => 'Inga uppgifter matchar filtret';
+
+  @override
+  String get scopeDay => 'Dag';
+
+  @override
+  String get scopeCustom => 'Anpassad';
+
+  @override
+  String get tapDaysToSelect => 'Tryck på dagar i kalendern för att välja dem';
+
+  @override
+  String get clearAll => 'Rensa alla';
+
+  @override
+  String get selectAtLeastOneDay => 'Välj minst en dag';
+
+  @override
+  String get chooseIcon => 'Välj en ikon';
+
+  @override
+  String get removeIcon => 'Ta bort ikon';
+
+  @override
+  String get catBedroom => 'Sovrum';
+
+  @override
+  String get catKitchen => 'Kök';
+
+  @override
+  String get catCleaning => 'Städning';
+
+  @override
+  String get catStudy => 'Studier';
+
+  @override
+  String get catHealth => 'Hälsa';
+
+  @override
+  String get catFunOther => 'Kul & annat';
+
+  @override
+  String get noMembersAdd =>
+      'Inga familjemedlemmar än\nTryck på + för att lägga till någon';
+
+  @override
+  String get noMembersEmpty => 'Inga familjemedlemmar än';
+
+  @override
+  String get noTasksToday => 'Inga uppgifter idag';
+
+  @override
+  String get allDone => 'Allt klart! 🎉';
+
+  @override
+  String get appTagline => 'Familjens uppgiftshanterare';
+
+  @override
+  String get orDivider => 'eller';
+
+  @override
+  String get invalidEmail => 'Ange en giltig e-post';
+
+  @override
+  String get passwordTooShort => 'Minst 6 tecken';
+
+  @override
+  String get resetLinkDesc =>
+      'Ange din e-post så skickar vi en återställningslänk.';
+
+  @override
+  String get resetLinkSent => 'Återställningslänk skickad! Kolla din e-post.';
+
+  @override
+  String get apiKeyLabel => 'API-nyckel';
+
+  @override
+  String get somethingWrong => 'Något gick fel:';
 }

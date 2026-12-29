@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 
 /// Common household/child task emojis grouped by category.
 const _categories = {
@@ -9,6 +10,27 @@ const _categories = {
   'Health': ['🪥', '🚿', '💊', '🏃', '🧘', '💪'],
   'Fun & Other': ['🎨', '🎵', '🌿', '🐕', '🙏', '⭐'],
 };
+
+/// Maps a category map key to its localized display label.
+String _catLabel(BuildContext context, String key) {
+  final l = AppLocalizations.of(context)!;
+  switch (key) {
+    case 'Bedroom':
+      return l.catBedroom;
+    case 'Kitchen':
+      return l.catKitchen;
+    case 'Cleaning':
+      return l.catCleaning;
+    case 'Study':
+      return l.catStudy;
+    case 'Health':
+      return l.catHealth;
+    case 'Fun & Other':
+      return l.catFunOther;
+    default:
+      return key;
+  }
+}
 
 class IconPicker extends StatelessWidget {
   final String? selected;
@@ -52,13 +74,13 @@ class IconPicker extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                Text('Choose an icon',
+                Text(AppLocalizations.of(context)!.chooseIcon,
                     style: Theme.of(context).textTheme.titleMedium),
                 const Spacer(),
                 if (selected != null && selected!.isNotEmpty)
                   TextButton(
                     onPressed: () => Navigator.pop(context, ''),
-                    child: const Text('Remove icon'),
+                    child: Text(AppLocalizations.of(context)!.removeIcon),
                   ),
               ],
             ),
@@ -75,7 +97,7 @@ class IconPicker extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(4, 12, 0, 6),
                       child: Text(
-                        entry.key,
+                        _catLabel(context, entry.key),
                         style: Theme.of(context).textTheme.labelMedium,
                       ),
                     ),

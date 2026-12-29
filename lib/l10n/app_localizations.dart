@@ -369,8 +369,14 @@ abstract class AppLocalizations {
   /// No description provided for @daysSelected.
   ///
   /// In en, this message translates to:
-  /// **'{count} day selected'**
+  /// **'{count, plural, =1{1 day selected} other{{count} days selected}}'**
   String daysSelected(int count);
+
+  /// No description provided for @doneWithDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Done — 1 day} other{Done — {count} days}}'**
+  String doneWithDays(int count);
 
   /// No description provided for @assignToMembers.
   ///
@@ -857,6 +863,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask a parent to edit or delete tasks'**
   String get askParentToEdit;
+
+  /// No description provided for @familySetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Setup'**
+  String get familySetup;
+
+  /// No description provided for @createNewFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new family'**
+  String get createNewFamily;
+
+  /// No description provided for @createFamilyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll be the family admin. Your family members join using an invite code.'**
+  String get createFamilyDesc;
+
+  /// No description provided for @familyNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Our Family'**
+  String get familyNameHint;
+
+  /// No description provided for @yourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get yourProfile;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourName;
+
+  /// No description provided for @fillAllFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in all fields'**
+  String get fillAllFields;
+
+  /// No description provided for @joinExistingFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join an existing family'**
+  String get joinExistingFamily;
+
+  /// No description provided for @joinFamilyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the family admin for the 6-character invite code.'**
+  String get joinFamilyDesc;
+
+  /// No description provided for @lookUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get lookUp;
+
+  /// No description provided for @selectYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your profile:'**
+  String get selectYourProfile;
+
+  /// No description provided for @noAvailableProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No available profiles — ask the family admin to add one for you first.'**
+  String get noAvailableProfiles;
+
+  /// No description provided for @enterFullCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full 6-character code'**
+  String get enterFullCode;
+
+  /// No description provided for @codeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Code not found. Check with your admin.'**
+  String get codeNotFound;
+
+  /// No description provided for @thisIsMe.
+  ///
+  /// In en, this message translates to:
+  /// **'This is me'**
+  String get thisIsMe;
+
+  /// No description provided for @allTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'All Tasks'**
+  String get allTasks;
+
+  /// No description provided for @allScopes.
+  ///
+  /// In en, this message translates to:
+  /// **'All scopes'**
+  String get allScopes;
+
+  /// No description provided for @allMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'All members'**
+  String get allMembers;
+
+  /// No description provided for @noTasksYetCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet\nTap + to create the first one'**
+  String get noTasksYetCreate;
+
+  /// No description provided for @noTasksMatchFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks match the filter'**
+  String get noTasksMatchFilter;
+
+  /// No description provided for @scopeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get scopeDay;
+
+  /// No description provided for @scopeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get scopeCustom;
+
+  /// No description provided for @tapDaysToSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap days on the calendar to select them'**
+  String get tapDaysToSelect;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @selectAtLeastOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one day'**
+  String get selectAtLeastOneDay;
+
+  /// No description provided for @chooseIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get chooseIcon;
+
+  /// No description provided for @removeIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove icon'**
+  String get removeIcon;
+
+  /// No description provided for @catBedroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedroom'**
+  String get catBedroom;
+
+  /// No description provided for @catKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get catKitchen;
+
+  /// No description provided for @catCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning'**
+  String get catCleaning;
+
+  /// No description provided for @catStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get catStudy;
+
+  /// No description provided for @catHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get catHealth;
+
+  /// No description provided for @catFunOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Fun & Other'**
+  String get catFunOther;
+
+  /// No description provided for @noMembersAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'No family members yet\nTap + to add someone'**
+  String get noMembersAdd;
+
+  /// No description provided for @noMembersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No family members yet'**
+  String get noMembersEmpty;
+
+  /// No description provided for @noTasksToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks today'**
+  String get noTasksToday;
+
+  /// No description provided for @allDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done! 🎉'**
+  String get allDone;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Task Manager'**
+  String get appTagline;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orDivider;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get invalidEmail;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @resetLinkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send a reset link.'**
+  String get resetLinkDesc;
+
+  /// No description provided for @resetLinkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset link sent! Check your email.'**
+  String get resetLinkSent;
+
+  /// No description provided for @apiKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get apiKeyLabel;
+
+  /// No description provided for @somethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong:'**
+  String get somethingWrong;
 }
 
 class _AppLocalizationsDelegate

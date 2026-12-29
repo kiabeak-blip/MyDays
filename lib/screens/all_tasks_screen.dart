@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart' as ap;
 import '../models/task.dart';
@@ -22,6 +23,7 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
     final auth = context.watch<ap.AuthProvider>();
+    final l = AppLocalizations.of(context)!;
 
     var tasks = provider.tasks.toList();
     if (_filterScope != null) {
@@ -34,7 +36,7 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
     tasks.sort((a, b) => a.referenceDate.compareTo(b.referenceDate));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('All Tasks')),
+      appBar: AppBar(title: Text(l.allTasks)),
       body: Column(
         children: [
           // Scope filter row
@@ -46,7 +48,7 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               children: [
                 FilterChip(
-                  label: const Text('All scopes'),
+                  label: Text(l.allScopes),
                   selected: _filterScope == null,
                   onSelected: (_) => setState(() => _filterScope = null),
                 ),
@@ -54,7 +56,7 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                 ...TaskScope.values.map((s) => Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: FilterChip(
-                        label: Text(_scopeName(s)),
+                        label: Text(_scopeName(context, s)),
                         selected: _filterScope == s,
                         onSelected: (_) => setState(() =>
                             _filterScope = _filterScope == s ? null : s),
@@ -73,7 +75,7 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                     horizontal: 16, vertical: 8),
                 children: [
                   FilterChip(
-                    label: const Text('All members'),
+                    label: Text(l.allMembers),
                     selected: _filterMemberId == null,
                     onSelected: (_) =>
                         setState(() => _filterMemberId = null),
@@ -107,8 +109,8 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
                         const SizedBox(height: 16),
                         Text(
                           provider.tasks.isEmpty
-                              ? 'No tasks yet\nTap + to create the first one'
-                              : 'No tasks match the filter',
+                              ? l.noTasksYetCreate
+                              : l.noTasksMatchFilter,
                           textAlign: TextAlign.center,
                           style: Theme.of(context)
                               .textTheme
@@ -246,6 +248,17 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
     }
   }
 
-  String _scopeName(TaskScope s) =>
-      s.name[0].toUpperCase() + s.name.substring(1);
+  String _scopeName(BuildContext context, TaskScope s) {
+    final l = AppLocalizations.of(context)!;
+    switch (s) {
+      case TaskScope.day:
+        return l.scopeDay;
+      case TaskScope.week:
+        return l.week;
+      case TaskScope.month:
+        return l.month;
+      case TaskScope.custom:
+        return l.scopeCustom;
+    }
+  }
 }

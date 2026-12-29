@@ -19,7 +19,7 @@ class MembersScreen extends StatelessWidget {
     final today = DateTime.now();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Family Members')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.members)),
       body: members.isEmpty
           ? Center(
               child: Column(
@@ -31,8 +31,8 @@ class MembersScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     auth.canManageMembers
-                        ? 'No family members yet\nTap + to add someone'
-                        : 'No family members yet',
+                        ? AppLocalizations.of(context)!.noMembersAdd
+                        : AppLocalizations.of(context)!.noMembersEmpty,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color:
@@ -178,10 +178,10 @@ class _MemberCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           totalToday == 0
-                              ? 'No tasks today'
+                              ? AppLocalizations.of(context)!.noTasksToday
                               : doneToday == totalToday
-                                  ? 'All done! 🎉'
-                                  : '$doneToday / $totalToday tasks done today',
+                                  ? AppLocalizations.of(context)!.allDone
+                                  : AppLocalizations.of(context)!.doneToday(doneToday, totalToday),
                           style:
                               Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: doneToday == totalToday &&
@@ -200,7 +200,7 @@ class _MemberCard extends StatelessWidget {
                   if (canManage)
                     IconButton(
                       icon: const Icon(Icons.edit_outlined, size: 18),
-                      tooltip: 'Edit member',
+                      tooltip: AppLocalizations.of(context)!.editMember,
                       onPressed: onEdit,
                       visualDensity: VisualDensity.compact,
                     ),

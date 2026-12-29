@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/intl.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/app_provider.dart';
 import '../models/task.dart';
 import '../services/agent_service.dart';
@@ -51,15 +52,13 @@ class _AgentScreenState extends State<AgentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Assistant'),
+        title: Text(AppLocalizations.of(context)!.assistant),
         actions: [
           IconButton(
             icon: const Icon(Icons.key_outlined),
-            tooltip: 'Set API key',
+            tooltip: AppLocalizations.of(context)!.setApiKey,
             onPressed: _showApiKeyDialog,
           ),
         ],
@@ -135,7 +134,7 @@ class _AgentScreenState extends State<AgentScreen> {
           _thinking = false;
           _messages.add(_ChatMessage(
             role: 'assistant',
-            text: '⚠️ Something went wrong: ${e.toString().replaceAll('Exception: ', '')}',
+            text: '⚠️ ${AppLocalizations.of(context)!.somethingWrong} ${e.toString().replaceAll('Exception: ', '')}',
             isError: true,
           ));
         });
@@ -184,24 +183,24 @@ class _AgentScreenState extends State<AgentScreen> {
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Anthropic API Key'),
+        title: Text(AppLocalizations.of(ctx)!.apiKeyTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Enter your Claude API key from console.anthropic.com. It\'s stored only on this device.',
-              style: TextStyle(fontSize: 13),
+            Text(
+              AppLocalizations.of(ctx)!.apiKeyDesc,
+              style: const TextStyle(fontSize: 13),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: ctrl,
               obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'API key',
-                prefixIcon: Icon(Icons.key_outlined),
-                border: OutlineInputBorder(),
-                hintText: 'sk-ant-...',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(ctx)!.apiKeyLabel,
+                prefixIcon: const Icon(Icons.key_outlined),
+                border: const OutlineInputBorder(),
+                hintText: AppLocalizations.of(ctx)!.apiKeyHint,
               ),
             ),
           ],
@@ -209,14 +208,14 @@ class _AgentScreenState extends State<AgentScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(ctx)!.cancel),
           ),
           FilledButton(
             onPressed: () {
               _saveApiKey(ctrl.text.trim());
               Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(AppLocalizations.of(ctx)!.save),
           ),
         ],
       ),
@@ -421,8 +420,8 @@ class _InputBar extends StatelessWidget {
                 onSubmitted: (_) => enabled ? onSend() : null,
                 decoration: InputDecoration(
                   hintText: enabled
-                      ? 'Ask me anything…'
-                      : 'Set your API key to start',
+                      ? AppLocalizations.of(context)!.askMeAnything
+                      : AppLocalizations.of(context)!.setApiKeyToStart,
                   filled: true,
                   fillColor: cs.surfaceContainerLow,
                   border: OutlineInputBorder(
@@ -468,7 +467,7 @@ class _ApiKeyBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Add your Claude API key to enable the assistant.',
+              AppLocalizations.of(context)!.addApiKeyBanner,
               style: TextStyle(
                   fontSize: 13, color: cs.onTertiaryContainer),
             ),
@@ -477,7 +476,7 @@ class _ApiKeyBanner extends StatelessWidget {
             onPressed: onSetKey,
             style: TextButton.styleFrom(
                 foregroundColor: cs.onTertiaryContainer),
-            child: const Text('Set key'),
+            child: Text(AppLocalizations.of(context)!.setApiKey),
           ),
         ],
       ),

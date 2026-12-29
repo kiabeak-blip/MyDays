@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart' as ap;
 import '../models/family_member.dart';
 import '../services/firebase_service.dart';
@@ -30,21 +31,22 @@ class _FamilySetupScreenState extends State<FamilySetupScreen>
   @override
   Widget build(BuildContext context) {
     final auth = context.read<ap.AuthProvider>();
+    final l = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Family Setup'),
+        title: Text(l.familySetup),
         actions: [
           TextButton(
             onPressed: auth.signOut,
-            child: const Text('Sign out'),
+            child: Text(l.signOut),
           ),
         ],
         bottom: TabBar(
           controller: _tabs,
-          tabs: const [
-            Tab(text: 'Create Family'),
-            Tab(text: 'Join Family'),
+          tabs: [
+            Tab(text: l.createFamily),
+            Tab(text: l.joinFamily),
           ],
         ),
       ),
@@ -109,17 +111,18 @@ class _CreateFamilyTabState extends State<_CreateFamilyTab> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final color = Color(_colorValue);
+    final l = AppLocalizations.of(context)!;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Create a new family',
+          Text(l.createNewFamily,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(
-            "You'll be the family admin. Your family members join using an invite code.",
+            l.createFamilyDesc,
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium
@@ -128,16 +131,16 @@ class _CreateFamilyTabState extends State<_CreateFamilyTab> {
           const SizedBox(height: 24),
           TextField(
             controller: _familyNameCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Family name',
-              hintText: 'e.g. The Mohammed Family',
-              prefixIcon: Icon(Icons.home_outlined),
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l.familyName,
+              hintText: l.familyNameHint,
+              prefixIcon: const Icon(Icons.home_outlined),
+              border: const OutlineInputBorder(),
             ),
             textCapitalization: TextCapitalization.words,
           ),
           const SizedBox(height: 20),
-          Text('Your profile', style: Theme.of(context).textTheme.titleSmall),
+          Text(l.yourProfile, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 12),
           // Avatar preview + emoji/color pickers
           Row(
@@ -194,9 +197,9 @@ class _CreateFamilyTabState extends State<_CreateFamilyTab> {
           const SizedBox(height: 12),
           TextField(
             controller: _myNameCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Your name',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l.yourName,
+              border: const OutlineInputBorder(),
             ),
             textCapitalization: TextCapitalization.words,
           ),
@@ -215,7 +218,7 @@ class _CreateFamilyTabState extends State<_CreateFamilyTab> {
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white),
                   )
-                : const Text('Create Family'),
+                : Text(l.createFamily),
           ),
         ],
       ),
@@ -226,7 +229,7 @@ class _CreateFamilyTabState extends State<_CreateFamilyTab> {
     final familyName = _familyNameCtrl.text.trim();
     final myName = _myNameCtrl.text.trim();
     if (familyName.isEmpty || myName.isEmpty) {
-      setState(() => _error = 'Please fill in all fields');
+      setState(() => _error = AppLocalizations.of(context)!.fillAllFields);
       return;
     }
     setState(() { _loading = true; _error = null; });
@@ -266,17 +269,18 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Join an existing family',
+          Text(l.joinExistingFamily,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(
-            'Ask the family admin for the 6-character invite code.',
+            l.joinFamilyDesc,
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium
@@ -289,11 +293,11 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
               Expanded(
                 child: TextField(
                   controller: _codeCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Invite code',
+                  decoration: InputDecoration(
+                    labelText: l.inviteCode,
                     hintText: 'ABC123',
-                    prefixIcon: Icon(Icons.key_outlined),
-                    border: OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.key_outlined),
+                    border: const OutlineInputBorder(),
                     counterText: '',
                   ),
                   textCapitalization: TextCapitalization.characters,
@@ -312,7 +316,7 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
                           child: CircularProgressIndicator(
                               strokeWidth: 2, color: Colors.white),
                         )
-                      : const Text('Look up'),
+                      : Text(l.lookUp),
                 ),
               ),
             ],
@@ -323,12 +327,12 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
           ],
           if (_availableMembers != null) ...[
             const SizedBox(height: 24),
-            Text('Select your profile:',
+            Text(l.selectYourProfile,
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             if (_availableMembers!.isEmpty)
               Text(
-                'No available profiles — ask the family admin to add one for you first.',
+                l.noAvailableProfiles,
                 style: TextStyle(color: cs.onSurfaceVariant),
               )
             else
@@ -348,7 +352,7 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
   Future<void> _lookupCode() async {
     final code = _codeCtrl.text.trim().toUpperCase();
     if (code.length < 6) {
-      setState(() => _error = 'Enter the full 6-character code');
+      setState(() => _error = AppLocalizations.of(context)!.enterFullCode);
       return;
     }
     setState(() { _lookingUp = true; _error = null; _availableMembers = null; });
@@ -356,7 +360,7 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
     final settings = await _svc.findFamilyByCode(code);
     if (!mounted) return;
     if (settings == null) {
-      setState(() { _lookingUp = false; _error = 'Code not found. Check with your admin.'; });
+      setState(() { _lookingUp = false; _error = AppLocalizations.of(context)!.codeNotFound; });
       return;
     }
 
@@ -398,7 +402,7 @@ class _MemberTile extends StatelessWidget {
             style: const TextStyle(fontWeight: FontWeight.bold)),
         trailing: FilledButton(
           onPressed: loading ? null : onJoin,
-          child: const Text('This is me'),
+          child: Text(AppLocalizations.of(context)!.thisIsMe),
         ),
       ),
     );

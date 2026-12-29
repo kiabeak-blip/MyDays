@@ -193,7 +193,7 @@ class _MemberFormScreenState extends State<MemberFormScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Choose avatar',
+            Text(AppLocalizations.of(ctx)!.avatar,
                 style: Theme.of(ctx).textTheme.titleMedium),
             const SizedBox(height: 12),
             Expanded(

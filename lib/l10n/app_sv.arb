@@ -50,7 +50,8 @@
   "startsFrom": "Börjar från",
   "selectDays": "Välj dagar",
   "tapToSelectDays": "Tryck för att välja specifika dagar",
-  "daysSelected": "{count} dag vald",
+  "daysSelected": "{count, plural, =1{1 dag vald} other{{count} dagar valda}}",
+  "doneWithDays": "{count, plural, =1{Klar — 1 dag} other{Klar — {count} dagar}}",
 
   "assignToMembers": "Tilldela familjemedlemmar",
   "noMembersYet": "Inga familjemedlemmar ännu — lägg till dem från fliken Familj.",
@@ -141,5 +142,57 @@
 
   "tapIconToAdd": "Tryck på rutan för att lägga till en ikon",
   "noActionsAvailable": "Inga åtgärder tillgängliga",
-  "askParentToEdit": "Be en förälder att redigera eller ta bort uppgifter"
+  "askParentToEdit": "Be en förälder att redigera eller ta bort uppgifter",
+
+  "familySetup": "Familjeinställning",
+  "createNewFamily": "Skapa en ny familj",
+  "createFamilyDesc": "Du blir familjens admin. Dina familjemedlemmar går med via en inbjudningskod.",
+  "familyNameHint": "t.ex. Vår familj",
+  "yourProfile": "Din profil",
+  "yourName": "Ditt namn",
+  "fillAllFields": "Fyll i alla fält",
+  "joinExistingFamily": "Gå med i en befintlig familj",
+  "joinFamilyDesc": "Be familjens admin om den 6-teckens inbjudningskoden.",
+  "lookUp": "Sök upp",
+  "selectYourProfile": "Välj din profil:",
+  "noAvailableProfiles": "Inga lediga profiler — be familjens admin att lägga till en åt dig först.",
+  "enterFullCode": "Ange hela den 6-teckens koden",
+  "codeNotFound": "Koden hittades inte. Kontrollera med din admin.",
+  "thisIsMe": "Det här är jag",
+
+  "allTasks": "Alla uppgifter",
+  "allScopes": "Alla omfattningar",
+  "allMembers": "Alla medlemmar",
+  "noTasksYetCreate": "Inga uppgifter än\nTryck på + för att skapa den första",
+  "noTasksMatchFilter": "Inga uppgifter matchar filtret",
+  "scopeDay": "Dag",
+  "scopeCustom": "Anpassad",
+
+  "tapDaysToSelect": "Tryck på dagar i kalendern för att välja dem",
+  "clearAll": "Rensa alla",
+  "selectAtLeastOneDay": "Välj minst en dag",
+
+  "chooseIcon": "Välj en ikon",
+  "removeIcon": "Ta bort ikon",
+  "catBedroom": "Sovrum",
+  "catKitchen": "Kök",
+  "catCleaning": "Städning",
+  "catStudy": "Studier",
+  "catHealth": "Hälsa",
+  "catFunOther": "Kul & annat",
+
+  "noMembersAdd": "Inga familjemedlemmar än\nTryck på + för att lägga till någon",
+  "noMembersEmpty": "Inga familjemedlemmar än",
+  "noTasksToday": "Inga uppgifter idag",
+  "allDone": "Allt klart! 🎉",
+
+  "appTagline": "Familjens uppgiftshanterare",
+  "orDivider": "eller",
+  "invalidEmail": "Ange en giltig e-post",
+  "passwordTooShort": "Minst 6 tecken",
+  "resetLinkDesc": "Ange din e-post så skickar vi en återställningslänk.",
+  "resetLinkSent": "Återställningslänk skickad! Kolla din e-post.",
+
+  "apiKeyLabel": "API-nyckel",
+  "somethingWrong": "Något gick fel:"
 }

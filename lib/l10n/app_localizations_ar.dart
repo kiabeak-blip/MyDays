@@ -149,7 +149,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String daysSelected(int count) {
-    return '$count يوم محدد';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أيام محددة',
+      one: 'يوم واحد محدد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String doneWithDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم — $count أيام',
+      one: 'تم — يوم واحد',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -403,4 +420,145 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get askParentToEdit => 'اطلب من أحد الوالدين تعديل أو حذف المهام';
+
+  @override
+  String get familySetup => 'إعداد العائلة';
+
+  @override
+  String get createNewFamily => 'إنشاء عائلة جديدة';
+
+  @override
+  String get createFamilyDesc =>
+      'ستكون مشرف العائلة. ينضم أفراد عائلتك باستخدام رمز الدعوة.';
+
+  @override
+  String get familyNameHint => 'مثال: عائلتنا';
+
+  @override
+  String get yourProfile => 'ملفك الشخصي';
+
+  @override
+  String get yourName => 'اسمك';
+
+  @override
+  String get fillAllFields => 'يرجى ملء جميع الحقول';
+
+  @override
+  String get joinExistingFamily => 'الانضمام إلى عائلة موجودة';
+
+  @override
+  String get joinFamilyDesc =>
+      'اطلب رمز الدعوة المكوّن من 6 أحرف من مشرف العائلة.';
+
+  @override
+  String get lookUp => 'بحث';
+
+  @override
+  String get selectYourProfile => 'اختر ملفك الشخصي:';
+
+  @override
+  String get noAvailableProfiles =>
+      'لا توجد ملفات متاحة — اطلب من مشرف العائلة إضافة واحد لك أولاً.';
+
+  @override
+  String get enterFullCode => 'أدخل الرمز الكامل المكوّن من 6 أحرف';
+
+  @override
+  String get codeNotFound => 'لم يتم العثور على الرمز. تحقق مع مشرفك.';
+
+  @override
+  String get thisIsMe => 'هذا أنا';
+
+  @override
+  String get allTasks => 'جميع المهام';
+
+  @override
+  String get allScopes => 'جميع النطاقات';
+
+  @override
+  String get allMembers => 'جميع الأعضاء';
+
+  @override
+  String get noTasksYetCreate =>
+      'لا توجد مهام بعد\nانقر + لإنشاء المهمة الأولى';
+
+  @override
+  String get noTasksMatchFilter => 'لا توجد مهام تطابق الفلتر';
+
+  @override
+  String get scopeDay => 'يوم';
+
+  @override
+  String get scopeCustom => 'مخصص';
+
+  @override
+  String get tapDaysToSelect => 'انقر على الأيام في التقويم لتحديدها';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get selectAtLeastOneDay => 'اختر يومًا واحدًا على الأقل';
+
+  @override
+  String get chooseIcon => 'اختر أيقونة';
+
+  @override
+  String get removeIcon => 'إزالة الأيقونة';
+
+  @override
+  String get catBedroom => 'غرفة النوم';
+
+  @override
+  String get catKitchen => 'المطبخ';
+
+  @override
+  String get catCleaning => 'التنظيف';
+
+  @override
+  String get catStudy => 'الدراسة';
+
+  @override
+  String get catHealth => 'الصحة';
+
+  @override
+  String get catFunOther => 'المرح وأخرى';
+
+  @override
+  String get noMembersAdd => 'لا يوجد أفراد عائلة بعد\nانقر + لإضافة شخص';
+
+  @override
+  String get noMembersEmpty => 'لا يوجد أفراد عائلة بعد';
+
+  @override
+  String get noTasksToday => 'لا توجد مهام اليوم';
+
+  @override
+  String get allDone => 'اكتمل الكل! 🎉';
+
+  @override
+  String get appTagline => 'مدير مهام العائلة';
+
+  @override
+  String get orDivider => 'أو';
+
+  @override
+  String get invalidEmail => 'أدخل بريدًا إلكترونيًا صالحًا';
+
+  @override
+  String get passwordTooShort => '6 أحرف على الأقل';
+
+  @override
+  String get resetLinkDesc =>
+      'أدخل بريدك الإلكتروني وسنرسل رابط إعادة التعيين.';
+
+  @override
+  String get resetLinkSent =>
+      'تم إرسال رابط إعادة التعيين! تحقق من بريدك الإلكتروني.';
+
+  @override
+  String get apiKeyLabel => 'مفتاح API';
+
+  @override
+  String get somethingWrong => 'حدث خطأ ما:';
 }

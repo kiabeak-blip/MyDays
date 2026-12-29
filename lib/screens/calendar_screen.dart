@@ -201,11 +201,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: SegmentedButton<CalendarFormat>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
-                        value: CalendarFormat.week, label: Text('Week')),
+                        value: CalendarFormat.week,
+                        label: Text(AppLocalizations.of(ctx)!.week)),
                     ButtonSegment(
-                        value: CalendarFormat.month, label: Text('Month')),
+                        value: CalendarFormat.month,
+                        label: Text(AppLocalizations.of(ctx)!.month)),
                   ],
                   selected: {format},
                   onSelectionChanged: (s) =>

@@ -91,7 +91,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
           if (_isEditing)
             IconButton(
               icon: const Icon(Icons.delete_outline),
-              tooltip: 'Delete task',
+              tooltip: l.deleteTask,
               onPressed: _delete,
             ),
         ],
@@ -151,7 +151,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
             if (_iconEmoji.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4, left: 2),
-                child: Text('Tap the box to add an icon',
+                child: Text(l.tapIconToAdd,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: cs.onSurfaceVariant)),
               ),
@@ -582,8 +582,8 @@ class _CustomDateTile extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   dates.isEmpty
-                      ? 'Tap to select specific days'
-                      : '${dates.length} day${dates.length == 1 ? '' : 's'} selected',
+                      ? AppLocalizations.of(context)!.tapToSelectDays
+                      : AppLocalizations.of(context)!.daysSelected(dates.length),
                   style: TextStyle(
                     color: dates.isEmpty ? cs.onSurfaceVariant : cs.primary,
                     fontWeight: FontWeight.w500,
@@ -668,10 +668,10 @@ class _SubtaskFieldState extends State<_SubtaskField> {
             child: TextField(
               controller: _ctrl,
               onChanged: widget.onChanged,
-              decoration: const InputDecoration(
-                hintText: 'Step description…',
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.stepDescription,
                 isDense: true,
-                border: UnderlineInputBorder(),
+                border: const UnderlineInputBorder(),
               ),
               textCapitalization: TextCapitalization.sentences,
             ),

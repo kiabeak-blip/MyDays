@@ -67,8 +67,12 @@
   "startsFrom": "Starts from",
   "selectDays": "Select days",
   "tapToSelectDays": "Tap to select specific days",
-  "daysSelected": "{count} day selected",
+  "daysSelected": "{count, plural, =1{1 day selected} other{{count} days selected}}",
   "@daysSelected": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "doneWithDays": "{count, plural, =1{Done — 1 day} other{Done — {count} days}}",
+  "@doneWithDays": {
     "placeholders": { "count": { "type": "int" } }
   },
 
@@ -170,5 +174,57 @@
 
   "tapIconToAdd": "Tap the box to add an icon",
   "noActionsAvailable": "No actions available",
-  "askParentToEdit": "Ask a parent to edit or delete tasks"
+  "askParentToEdit": "Ask a parent to edit or delete tasks",
+
+  "familySetup": "Family Setup",
+  "createNewFamily": "Create a new family",
+  "createFamilyDesc": "You'll be the family admin. Your family members join using an invite code.",
+  "familyNameHint": "e.g. Our Family",
+  "yourProfile": "Your profile",
+  "yourName": "Your name",
+  "fillAllFields": "Please fill in all fields",
+  "joinExistingFamily": "Join an existing family",
+  "joinFamilyDesc": "Ask the family admin for the 6-character invite code.",
+  "lookUp": "Look up",
+  "selectYourProfile": "Select your profile:",
+  "noAvailableProfiles": "No available profiles — ask the family admin to add one for you first.",
+  "enterFullCode": "Enter the full 6-character code",
+  "codeNotFound": "Code not found. Check with your admin.",
+  "thisIsMe": "This is me",
+
+  "allTasks": "All Tasks",
+  "allScopes": "All scopes",
+  "allMembers": "All members",
+  "noTasksYetCreate": "No tasks yet\nTap + to create the first one",
+  "noTasksMatchFilter": "No tasks match the filter",
+  "scopeDay": "Day",
+  "scopeCustom": "Custom",
+
+  "tapDaysToSelect": "Tap days on the calendar to select them",
+  "clearAll": "Clear all",
+  "selectAtLeastOneDay": "Select at least one day",
+
+  "chooseIcon": "Choose an icon",
+  "removeIcon": "Remove icon",
+  "catBedroom": "Bedroom",
+  "catKitchen": "Kitchen",
+  "catCleaning": "Cleaning",
+  "catStudy": "Study",
+  "catHealth": "Health",
+  "catFunOther": "Fun & Other",
+
+  "noMembersAdd": "No family members yet\nTap + to add someone",
+  "noMembersEmpty": "No family members yet",
+  "noTasksToday": "No tasks today",
+  "allDone": "All done! 🎉",
+
+  "appTagline": "Family Task Manager",
+  "orDivider": "or",
+  "invalidEmail": "Enter a valid email",
+  "passwordTooShort": "At least 6 characters",
+  "resetLinkDesc": "Enter your email and we'll send a reset link.",
+  "resetLinkSent": "Reset link sent! Check your email.",
+
+  "apiKeyLabel": "API key",
+  "somethingWrong": "Something went wrong:"
 }

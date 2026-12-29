@@ -149,7 +149,24 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String daysSelected(int count) {
-    return '$count ቀን ተመርጧል';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ቀናት ተመርጠዋል',
+      one: '1 ቀን ተመርጧል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String doneWithDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ተከናውኗል — $count ቀናት',
+      one: 'ተከናውኗል — 1 ቀን',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -401,4 +418,141 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get askParentToEdit => 'ወላጅ ይዘቶቹን እንዲያስተካክሉ ወይም እንዲሰርዙ ይጠይቁ';
+
+  @override
+  String get familySetup => 'የቤተሰብ ዝግጅት';
+
+  @override
+  String get createNewFamily => 'አዲስ ቤተሰብ ይፍጠሩ';
+
+  @override
+  String get createFamilyDesc =>
+      'እርስዎ የቤተሰቡ አስተዳዳሪ ይሆናሉ። የቤተሰብ አባላት በጥሪ ኮድ ይቀላቀላሉ።';
+
+  @override
+  String get familyNameHint => 'ለምሳሌ የእኛ ቤተሰብ';
+
+  @override
+  String get yourProfile => 'የእርስዎ መገለጫ';
+
+  @override
+  String get yourName => 'የእርስዎ ስም';
+
+  @override
+  String get fillAllFields => 'እባክዎ ሁሉንም መስኮች ይሙሉ';
+
+  @override
+  String get joinExistingFamily => 'ነባር ቤተሰብ ይቀላቀሉ';
+
+  @override
+  String get joinFamilyDesc => 'የ6 ቁምፊ የጥሪ ኮድ ከቤተሰቡ አስተዳዳሪ ይጠይቁ።';
+
+  @override
+  String get lookUp => 'ፈልግ';
+
+  @override
+  String get selectYourProfile => 'መገለጫዎን ይምረጡ፦';
+
+  @override
+  String get noAvailableProfiles =>
+      'ምንም ያልተያዘ መገለጫ የለም — መጀመሪያ የቤተሰቡ አስተዳዳሪ አንድ እንዲጨምርልዎ ይጠይቁ።';
+
+  @override
+  String get enterFullCode => 'ሙሉውን የ6 ቁምፊ ኮድ ያስገቡ';
+
+  @override
+  String get codeNotFound => 'ኮድ አልተገኘም። ከአስተዳዳሪዎ ጋር ያረጋግጡ።';
+
+  @override
+  String get thisIsMe => 'ይህ እኔ ነኝ';
+
+  @override
+  String get allTasks => 'ሁሉም ተግባሮች';
+
+  @override
+  String get allScopes => 'ሁሉም ዓይነቶች';
+
+  @override
+  String get allMembers => 'ሁሉም አባላት';
+
+  @override
+  String get noTasksYetCreate => 'እስካሁን ምንም ተግባር የለም\nየመጀመሪያውን ለመፍጠር + ይንኩ';
+
+  @override
+  String get noTasksMatchFilter => 'ከማጣሪያው ጋር የሚዛመድ ተግባር የለም';
+
+  @override
+  String get scopeDay => 'ቀን';
+
+  @override
+  String get scopeCustom => 'ብጁ';
+
+  @override
+  String get tapDaysToSelect => 'በቀን መቁጠሪያው ላይ ቀናትን ለመምረጥ ይንኩ';
+
+  @override
+  String get clearAll => 'ሁሉንም አጽዳ';
+
+  @override
+  String get selectAtLeastOneDay => 'ቢያንስ አንድ ቀን ይምረጡ';
+
+  @override
+  String get chooseIcon => 'አዶ ይምረጡ';
+
+  @override
+  String get removeIcon => 'አዶ አስወግድ';
+
+  @override
+  String get catBedroom => 'መኝታ ክፍል';
+
+  @override
+  String get catKitchen => 'ወጥ ቤት';
+
+  @override
+  String get catCleaning => 'ጽዳት';
+
+  @override
+  String get catStudy => 'ጥናት';
+
+  @override
+  String get catHealth => 'ጤና';
+
+  @override
+  String get catFunOther => 'መዝናኛ እና ሌሎች';
+
+  @override
+  String get noMembersAdd => 'እስካሁን ምንም የቤተሰብ አባል የለም\nአንድ ሰው ለመጨመር + ይንኩ';
+
+  @override
+  String get noMembersEmpty => 'እስካሁን ምንም የቤተሰብ አባል የለም';
+
+  @override
+  String get noTasksToday => 'ዛሬ ምንም ተግባር የለም';
+
+  @override
+  String get allDone => 'ሁሉም ተጠናቅቋል! 🎉';
+
+  @override
+  String get appTagline => 'የቤተሰብ ተግባር አስተዳዳሪ';
+
+  @override
+  String get orDivider => 'ወይም';
+
+  @override
+  String get invalidEmail => 'ትክክለኛ ኢሜይል ያስገቡ';
+
+  @override
+  String get passwordTooShort => 'ቢያንስ 6 ቁምፊዎች';
+
+  @override
+  String get resetLinkDesc => 'ኢሜይልዎን ያስገቡ፤ የዳግም ማስጀመሪያ አገናኝ እንልካለን።';
+
+  @override
+  String get resetLinkSent => 'የዳግም ማስጀመሪያ አገናኝ ተልኳል! ኢሜይልዎን ያረጋግጡ።';
+
+  @override
+  String get apiKeyLabel => 'የኤፒአይ ቁልፍ';
+
+  @override
+  String get somethingWrong => 'የሆነ ችግር ተፈጥሯል፦';
 }

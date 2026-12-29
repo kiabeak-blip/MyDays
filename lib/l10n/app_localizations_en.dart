@@ -150,7 +150,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String daysSelected(int count) {
-    return '$count day selected';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days selected',
+      one: '1 day selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String doneWithDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done — $count days',
+      one: 'Done — 1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -406,4 +423,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askParentToEdit => 'Ask a parent to edit or delete tasks';
+
+  @override
+  String get familySetup => 'Family Setup';
+
+  @override
+  String get createNewFamily => 'Create a new family';
+
+  @override
+  String get createFamilyDesc =>
+      'You\'ll be the family admin. Your family members join using an invite code.';
+
+  @override
+  String get familyNameHint => 'e.g. Our Family';
+
+  @override
+  String get yourProfile => 'Your profile';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get fillAllFields => 'Please fill in all fields';
+
+  @override
+  String get joinExistingFamily => 'Join an existing family';
+
+  @override
+  String get joinFamilyDesc =>
+      'Ask the family admin for the 6-character invite code.';
+
+  @override
+  String get lookUp => 'Look up';
+
+  @override
+  String get selectYourProfile => 'Select your profile:';
+
+  @override
+  String get noAvailableProfiles =>
+      'No available profiles — ask the family admin to add one for you first.';
+
+  @override
+  String get enterFullCode => 'Enter the full 6-character code';
+
+  @override
+  String get codeNotFound => 'Code not found. Check with your admin.';
+
+  @override
+  String get thisIsMe => 'This is me';
+
+  @override
+  String get allTasks => 'All Tasks';
+
+  @override
+  String get allScopes => 'All scopes';
+
+  @override
+  String get allMembers => 'All members';
+
+  @override
+  String get noTasksYetCreate => 'No tasks yet\nTap + to create the first one';
+
+  @override
+  String get noTasksMatchFilter => 'No tasks match the filter';
+
+  @override
+  String get scopeDay => 'Day';
+
+  @override
+  String get scopeCustom => 'Custom';
+
+  @override
+  String get tapDaysToSelect => 'Tap days on the calendar to select them';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get selectAtLeastOneDay => 'Select at least one day';
+
+  @override
+  String get chooseIcon => 'Choose an icon';
+
+  @override
+  String get removeIcon => 'Remove icon';
+
+  @override
+  String get catBedroom => 'Bedroom';
+
+  @override
+  String get catKitchen => 'Kitchen';
+
+  @override
+  String get catCleaning => 'Cleaning';
+
+  @override
+  String get catStudy => 'Study';
+
+  @override
+  String get catHealth => 'Health';
+
+  @override
+  String get catFunOther => 'Fun & Other';
+
+  @override
+  String get noMembersAdd => 'No family members yet\nTap + to add someone';
+
+  @override
+  String get noMembersEmpty => 'No family members yet';
+
+  @override
+  String get noTasksToday => 'No tasks today';
+
+  @override
+  String get allDone => 'All done! 🎉';
+
+  @override
+  String get appTagline => 'Family Task Manager';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get passwordTooShort => 'At least 6 characters';
+
+  @override
+  String get resetLinkDesc => 'Enter your email and we\'ll send a reset link.';
+
+  @override
+  String get resetLinkSent => 'Reset link sent! Check your email.';
+
+  @override
+  String get apiKeyLabel => 'API key';
+
+  @override
+  String get somethingWrong => 'Something went wrong:';
 }

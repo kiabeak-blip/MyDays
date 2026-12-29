@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:intl/intl.dart';
+import '../l10n/app_localizations.dart';
 
 class MultiDatePicker extends StatefulWidget {
   final List<DateTime> initialDates;
@@ -40,6 +41,7 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l = AppLocalizations.of(context)!;
     final sorted = _selected.toList()..sort();
 
     return DraggableScrollableSheet(
@@ -68,12 +70,12 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Select days',
+                      Text(l.selectDays,
                           style: Theme.of(context).textTheme.titleMedium),
                       Text(
                         _selected.isEmpty
-                            ? 'Tap days on the calendar to select them'
-                            : '${_selected.length} day${_selected.length == 1 ? '' : 's'} selected',
+                            ? l.tapDaysToSelect
+                            : l.daysSelected(_selected.length),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: cs.onSurfaceVariant,
                             ),
@@ -84,7 +86,7 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
                 if (_selected.isNotEmpty)
                   TextButton(
                     onPressed: () => setState(() => _selected.clear()),
-                    child: const Text('Clear all'),
+                    child: Text(l.clearAll),
                   ),
               ],
             ),
@@ -170,8 +172,8 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
                     ? null
                     : () => Navigator.pop(context, sorted),
                 child: Text(_selected.isEmpty
-                    ? 'Select at least one day'
-                    : 'Done — ${_selected.length} day${_selected.length == 1 ? '' : 's'}'),
+                    ? l.selectAtLeastOneDay
+                    : l.doneWithDays(_selected.length)),
               ),
             ),
           ),

@@ -67,7 +67,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                   ),
                   Text(
-                    'Family Task Manager',
+                    l.appTagline,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: cs.onSurfaceVariant,
                         ),
@@ -84,7 +84,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       const Expanded(child: Divider()),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text('or',
+                        child: Text(l.orDivider,
                             style: TextStyle(color: cs.onSurfaceVariant)),
                       ),
                       const Expanded(child: Divider()),
@@ -111,7 +111,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       const Expanded(child: Divider()),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text('or',
+                        child: Text(l.orDivider,
                             style: TextStyle(color: cs.onSurfaceVariant)),
                       ),
                       const Expanded(child: Divider()),
@@ -134,7 +134,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           ),
                           validator: (v) =>
                               (v == null || !v.contains('@'))
-                                  ? 'Enter a valid email'
+                                  ? l.invalidEmail
                                   : null,
                         ),
                         const SizedBox(height: 12),
@@ -154,7 +154,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             ),
                           ),
                           validator: (v) => (v == null || v.length < 6)
-                              ? 'At least 6 characters'
+                              ? l.passwordTooShort
                               : null,
                         ),
 
@@ -249,7 +249,7 @@ class _AuthScreenState extends State<AuthScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text("Enter your email and we'll send a reset link."),
+            Text(l.resetLinkDesc),
             const SizedBox(height: 12),
             TextField(
               controller: emailCtrl,
@@ -283,7 +283,7 @@ class _AuthScreenState extends State<AuthScreen> {
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(err ?? 'Reset link sent! Check your email.'),
+      content: Text(err ?? l.resetLinkSent),
       backgroundColor: err == null
           ? Theme.of(context).colorScheme.primary
           : Theme.of(context).colorScheme.error,
