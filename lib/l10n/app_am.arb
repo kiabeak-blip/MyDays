@@ -3,7 +3,7 @@
 
   "appTitle": "MyDays",
   "navCalendar": "የቀን መቁጠሪያ",
-  "navMembers": "ቤተሰብ",
+  "navMembers": "አባላት",
   "navAssistant": "ረዳት",
   "navSettings": "ቅንብሮች",
   "navMyTasks": "የእኔ ተግባሮች",
@@ -53,7 +53,7 @@
   "daysSelected": "{count} ቀን ተመርጧል",
 
   "assignToMembers": "ለቤተሰብ አባላት ምደባ",
-  "noMembersYet": "እስካሁን ምንም የቤተሰብ አባላት የሉም — ከቤተሰብ ትር ያስገቡ።",
+  "noMembersYet": "እስካሁን ምንም የቤተሰብ አባላት የሉም — ከአባላት ትር ያስገቡ።",
 
   "saveChanges": "ለውጦች ያስቀምጡ",
   "cancel": "ሰርዝ",
@@ -80,7 +80,7 @@
   "inviteCode": "የጥሪ ኮድ",
   "joinWithCode": "በኮድ ተቀላቀል",
 
-  "members": "ቤተሰብ",
+  "members": "አባላት",
   "addMember": "ጨምር",
   "editMember": "አባል አስተካክል",
   "removeMember": "አባል ያስወጡ?",

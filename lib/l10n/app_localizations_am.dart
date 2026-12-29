@@ -15,7 +15,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get navCalendar => 'የቀን መቁጠሪያ';
 
   @override
-  String get navMembers => 'ቤተሰብ';
+  String get navMembers => 'አባላት';
 
   @override
   String get navAssistant => 'ረዳት';
@@ -156,7 +156,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get assignToMembers => 'ለቤተሰብ አባላት ምደባ';
 
   @override
-  String get noMembersYet => 'እስካሁን ምንም የቤተሰብ አባላት የሉም — ከቤተሰብ ትር ያስገቡ።';
+  String get noMembersYet => 'እስካሁን ምንም የቤተሰብ አባላት የሉም — ከአባላት ትር ያስገቡ።';
 
   @override
   String get saveChanges => 'ለውጦች ያስቀምጡ';
@@ -225,7 +225,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get joinWithCode => 'በኮድ ተቀላቀል';
 
   @override
-  String get members => 'ቤተሰብ';
+  String get members => 'አባላት';
 
   @override
   String get addMember => 'ጨምር';
