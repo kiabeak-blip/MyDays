@@ -27,6 +27,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navMyTasks => 'مهامي';
 
   @override
+  String get navRewards => 'المكافآت';
+
+  @override
+  String get starsThisWeek => 'النجوم هذا الأسبوع';
+
+  @override
   String get today => 'اليوم';
 
   @override

@@ -27,6 +27,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get navMyTasks => 'የእኔ ተግባሮች';
 
   @override
+  String get navRewards => 'ሽልማቶች';
+
+  @override
+  String get starsThisWeek => 'በዚህ ሳምንት የተገኙ ኮከቦች';
+
+  @override
   String get today => 'ዛሬ';
 
   @override

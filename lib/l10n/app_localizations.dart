@@ -138,6 +138,18 @@ abstract class AppLocalizations {
   /// **'My Tasks'**
   String get navMyTasks;
 
+  /// No description provided for @navRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get navRewards;
+
+  /// No description provided for @starsThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'stars this week'**
+  String get starsThisWeek;
+
   /// No description provided for @today.
   ///
   /// In en, this message translates to:

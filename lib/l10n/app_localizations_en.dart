@@ -27,6 +27,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMyTasks => 'My Tasks';
 
   @override
+  String get navRewards => 'Rewards';
+
+  @override
+  String get starsThisWeek => 'stars this week';
+
+  @override
   String get today => 'Today';
 
   @override

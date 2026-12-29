@@ -27,6 +27,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get navMyTasks => 'Mina uppgifter';
 
   @override
+  String get navRewards => 'Belöningar';
+
+  @override
+  String get starsThisWeek => 'stjärnor denna vecka';
+
+  @override
   String get today => 'Idag';
 
   @override

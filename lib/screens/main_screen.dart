@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart' as ap;
 import '../providers/app_provider.dart';
-import 'agent_screen.dart';
+import 'rewards_screen.dart';
 import 'calendar_screen.dart';
 import 'member_tasks_screen.dart';
 import 'members_screen.dart';
@@ -32,11 +32,11 @@ class _MainScreenState extends State<MainScreen> {
         : null;
 
     if (isParent) {
-      // Parents: Calendar | Members | Assistant | Settings
-      final screens = const [
+      // Parents: Calendar | Members | Rewards | Settings
+      const screens = [
         CalendarScreen(),
         MembersScreen(),
-        AgentScreen(),
+        RewardsScreen(),
         SettingsScreen(),
       ];
 
@@ -57,9 +57,9 @@ class _MainScreenState extends State<MainScreen> {
               label: l.navMembers,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.auto_awesome_outlined),
-              selectedIcon: const Icon(Icons.auto_awesome),
-              label: l.navAssistant,
+              icon: const Icon(Icons.star_outline),
+              selectedIcon: const Icon(Icons.star),
+              label: l.navRewards,
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),
@@ -70,14 +70,14 @@ class _MainScreenState extends State<MainScreen> {
         ),
       );
     } else {
-      // Kids: Calendar | My Tasks | Assistant | Settings
+      // Kids: Calendar | My Tasks | Rewards | Settings
       final screens = [
         const CalendarScreen(),
         if (currentMember != null)
           MemberTasksScreen(member: currentMember)
         else
           const _NoMemberPlaceholder(),
-        const AgentScreen(),
+        const RewardsScreen(),
         const SettingsScreen(),
       ];
 
@@ -98,9 +98,9 @@ class _MainScreenState extends State<MainScreen> {
               label: l.navMyTasks,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.auto_awesome_outlined),
-              selectedIcon: const Icon(Icons.auto_awesome),
-              label: l.navAssistant,
+              icon: const Icon(Icons.star_outline),
+              selectedIcon: const Icon(Icons.star),
+              label: l.navRewards,
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),
