@@ -606,10 +606,13 @@ class _EthiopianMonthGridState extends State<_EthiopianMonthGrid> {
                 .toList(),
           ),
           const SizedBox(height: 4),
-          GridView.count(
-            crossAxisCount: 7,
+          GridView(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 7,
+              mainAxisExtent: 48, // fixed row height, like TableCalendar's rowHeight
+            ),
             children: cells,
           ),
         ],
