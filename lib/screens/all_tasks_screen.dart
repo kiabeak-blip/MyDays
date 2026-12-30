@@ -4,7 +4,9 @@ import 'package:intl/intl.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart' as ap;
+import '../providers/calendar_provider.dart';
 import '../models/task.dart';
+import '../utils/calendar_format.dart';
 import '../widgets/task_card.dart';
 import 'task_form_screen.dart';
 
@@ -221,31 +223,31 @@ class _AllTasksScreenState extends State<AllTasksScreen> {
   String _groupLabel(BuildContext context, Task t) {
     final l = AppLocalizations.of(context)!;
     final loc = Localizations.localeOf(context).languageCode;
+    final cal = context.watch<CalendarProvider>().effective(loc);
     if (t.isRecurring) {
       return switch (t.recurrence) {
-        RecurrenceType.daily => l.recurDaily(DateFormat('MMM d', loc).format(t.referenceDate)),
-        RecurrenceType.everyOtherDay => l.recurAltDay(DateFormat('MMM d', loc).format(t.referenceDate)),
-        RecurrenceType.weekdays => l.recurWeekdays(DateFormat('MMM d', loc).format(t.referenceDate)),
+        RecurrenceType.daily => l.recurDaily(fmtMMMd(cal, loc, t.referenceDate)),
+        RecurrenceType.everyOtherDay => l.recurAltDay(fmtMMMd(cal, loc, t.referenceDate)),
+        RecurrenceType.weekdays => l.recurWeekdays(fmtMMMd(cal, loc, t.referenceDate)),
         RecurrenceType.weekly => l.recurWeekly(DateFormat('EEEE', loc).format(t.referenceDate)),
         RecurrenceType.none => l.recurringLabel,
       };
     }
     switch (t.scope) {
       case TaskScope.day:
-        return DateFormat('EEEE, MMM d, yyyy', loc).format(t.referenceDate);
+        return fmtEEEEMMMdy(cal, loc, t.referenceDate);
       case TaskScope.week:
         final ws = Task.weekStart(t.referenceDate);
         final we = Task.weekEnd(t.referenceDate);
-        return l.weekRange(DateFormat('MMM d', loc).format(ws),
-            DateFormat('MMM d, yyyy', loc).format(we));
+        return l.weekRange(fmtMMMd(cal, loc, ws), fmtMMMdy(cal, loc, we));
       case TaskScope.month:
-        return DateFormat('MMMM yyyy', loc).format(t.referenceDate);
+        return fmtMMMMy(cal, loc, t.referenceDate);
       case TaskScope.custom:
         final sorted = List<DateTime>.from(t.customDates)..sort();
         if (sorted.isEmpty) return l.customDays;
         final preview = sorted
             .take(3)
-            .map((d) => DateFormat('MMM d', loc).format(d))
+            .map((d) => fmtMMMd(cal, loc, d))
             .join(', ');
         final extra = sorted.length > 3 ? ' ${l.plusMore(sorted.length - 3)}' : '';
         return l.customDatesList('$preview$extra');

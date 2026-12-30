@@ -33,6 +33,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get starsThisWeek => 'stjärnor denna vecka';
 
   @override
+  String get calendar => 'Kalender';
+
+  @override
+  String get calendarGregorian => 'Gregoriansk';
+
+  @override
+  String get calendarEthiopian => 'Etiopisk';
+
+  @override
   String get today => 'Idag';
 
   @override

@@ -10,6 +10,10 @@
   "navRewards": "المكافآت",
   "starsThisWeek": "النجوم هذا الأسبوع",
 
+  "calendar": "التقويم",
+  "calendarGregorian": "الميلادي",
+  "calendarEthiopian": "الإثيوبي",
+
   "today": "اليوم",
   "yesterday": "أمس",
   "tomorrow": "غداً",

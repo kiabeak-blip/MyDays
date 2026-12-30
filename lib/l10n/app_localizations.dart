@@ -150,6 +150,24 @@ abstract class AppLocalizations {
   /// **'stars this week'**
   String get starsThisWeek;
 
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// No description provided for @calendarGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get calendarGregorian;
+
+  /// No description provided for @calendarEthiopian.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethiopian'**
+  String get calendarEthiopian;
+
   /// No description provided for @today.
   ///
   /// In en, this message translates to:

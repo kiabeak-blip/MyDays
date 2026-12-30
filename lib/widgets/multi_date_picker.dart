@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:intl/intl.dart';
 import '../l10n/app_localizations.dart';
+import '../providers/calendar_provider.dart';
+import '../utils/calendar_format.dart';
 
 class MultiDatePicker extends StatefulWidget {
   final List<DateTime> initialDates;
@@ -42,6 +44,8 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final l = AppLocalizations.of(context)!;
+    final loc = l.localeName;
+    final cal = context.watch<CalendarProvider>().effective(loc);
     final sorted = _selected.toList()..sort();
 
     return DraggableScrollableSheet(
@@ -102,7 +106,7 @@ class _MultiDatePickerState extends State<MultiDatePicker> {
                     .map((d) => Padding(
                           padding: const EdgeInsets.only(right: 6),
                           child: Chip(
-                            label: Text(DateFormat('MMM d', AppLocalizations.of(context)!.localeName).format(d),
+                            label: Text(fmtMMMd(cal, loc, d),
                                 style: const TextStyle(fontSize: 12)),
                             backgroundColor: cs.primaryContainer,
                             labelStyle:

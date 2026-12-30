@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 import '../l10n/app_localizations.dart';
 import '../models/task.dart';
 import '../providers/app_provider.dart';
+import '../providers/calendar_provider.dart';
+import '../utils/calendar_format.dart';
 import '../widgets/member_avatar.dart';
 import '../widgets/multi_date_picker.dart';
 import '../widgets/icon_picker.dart';
@@ -84,6 +85,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     final cs = Theme.of(context).colorScheme;
     final l = AppLocalizations.of(context)!;
     final loc = Localizations.localeOf(context).languageCode;
+    final cal = context.watch<CalendarProvider>().effective(loc);
 
     return Scaffold(
       appBar: AppBar(
@@ -272,7 +274,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 leading: Icon(Icons.today, color: cs.primary),
                 title: Text(l.startsFrom),
                 subtitle: Text(
-                  DateFormat('EEEE, MMMM d, yyyy', loc).format(_referenceDate),
+                  fmtEEEEMMMMdy(cal, loc, _referenceDate),
                   style: TextStyle(
                       color: cs.primary, fontWeight: FontWeight.w500),
                 ),
@@ -564,6 +566,8 @@ class _CustomDateTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = colorScheme;
     final sorted = List<DateTime>.from(dates)..sort();
+    final loc = Localizations.localeOf(context).languageCode;
+    final cal = context.watch<CalendarProvider>().effective(loc);
 
     return InkWell(
       onTap: onTap,
@@ -608,7 +612,7 @@ class _CustomDateTile extends StatelessWidget {
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            DateFormat('EEE, MMM d', Localizations.localeOf(context).languageCode).format(d),
+                            fmtEEEMMMd(cal, loc, d),
                             style: TextStyle(
                               fontSize: 12,
                               color: cs.onPrimaryContainer,

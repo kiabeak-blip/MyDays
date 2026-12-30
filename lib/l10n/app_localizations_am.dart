@@ -33,6 +33,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get starsThisWeek => 'በዚህ ሳምንት የተገኙ ኮከቦች';
 
   @override
+  String get calendar => 'የቀን መቁጠሪያ';
+
+  @override
+  String get calendarGregorian => 'ግሪጎሪያን';
+
+  @override
+  String get calendarEthiopian => 'ኢትዮጵያዊ';
+
+  @override
   String get today => 'ዛሬ';
 
   @override

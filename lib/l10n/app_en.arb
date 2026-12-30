@@ -12,6 +12,10 @@
   "navRewards": "Rewards",
   "starsThisWeek": "stars this week",
 
+  "calendar": "Calendar",
+  "calendarGregorian": "Gregorian",
+  "calendarEthiopian": "Ethiopian",
+
   "today": "Today",
   "yesterday": "Yesterday",
   "tomorrow": "Tomorrow",

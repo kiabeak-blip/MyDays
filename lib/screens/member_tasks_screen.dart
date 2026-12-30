@@ -6,6 +6,8 @@ import '../models/family_member.dart';
 import '../models/task.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart' as ap;
+import '../providers/calendar_provider.dart';
+import '../utils/calendar_format.dart';
 import 'task_form_screen.dart';
 
 class MemberTasksScreen extends StatefulWidget {
@@ -33,6 +35,8 @@ class _MemberTasksScreenState extends State<MemberTasksScreen> {
     final member = widget.member;
     final color = Color(member.colorValue);
     final cs = Theme.of(context).colorScheme;
+    final loc = AppLocalizations.of(context)!.localeName;
+    final cal = context.watch<CalendarProvider>().effective(loc);
 
     // All tasks assigned to this member that apply to the selected date
     final tasksForDay = provider.tasks
@@ -140,7 +144,7 @@ class _MemberTasksScreenState extends State<MemberTasksScreen> {
                             ),
                           ),
                           Text(
-                            DateFormat('MMMM d, yyyy', AppLocalizations.of(context)!.localeName).format(_date),
+                            fmtMMMMdy(cal, loc, _date),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall

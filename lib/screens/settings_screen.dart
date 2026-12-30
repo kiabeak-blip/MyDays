@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart' as ap;
+import '../providers/calendar_provider.dart';
 import '../providers/locale_provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/firebase_service.dart';
@@ -56,6 +57,10 @@ class SettingsScreen extends StatelessWidget {
           // ── Language ──────────────────────────────────────────────────
           _SectionHeader(label: l.language),
           const _LanguageSection(),
+
+          // ── Calendar ──────────────────────────────────────────────────
+          _SectionHeader(label: l.calendar),
+          const _CalendarSection(),
 
           // ── Session ───────────────────────────────────────────────────
           _SectionHeader(label: l.session),
@@ -177,6 +182,60 @@ class _LanguageSection extends StatelessWidget {
               ),
               child: Text(
                 name,
+                style: TextStyle(
+                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                  color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
+
+// ── Calendar section ───────────────────────────────────────────────────────
+
+class _CalendarSection extends StatelessWidget {
+  const _CalendarSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final calProv = context.watch<CalendarProvider>();
+    final loc = Localizations.localeOf(context).languageCode;
+    final current = calProv.effective(loc);
+    final l = AppLocalizations.of(context)!;
+    final cs = Theme.of(context).colorScheme;
+
+    final options = {
+      CalendarSystem.gregorian: l.calendarGregorian,
+      CalendarSystem.ethiopian: l.calendarEthiopian,
+    };
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: options.entries.map((e) {
+          final selected = current == e.key;
+          return GestureDetector(
+            onTap: () => calProv.setSystem(e.key),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: selected ? cs.primaryContainer : cs.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: selected ? cs.primary : Colors.transparent,
+                  width: 1.5,
+                ),
+              ),
+              child: Text(
+                e.value,
                 style: TextStyle(
                   fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                   color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant,

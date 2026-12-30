@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:intl/intl.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart' as ap;
+import '../providers/calendar_provider.dart';
+import '../utils/calendar_format.dart';
 import '../models/task.dart';
 import '../models/family_member.dart';
 import '../widgets/task_card.dart';
@@ -49,6 +51,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
     final l = AppLocalizations.of(context)!;
     final loc = Localizations.localeOf(context).languageCode;
+    final cal = context.watch<CalendarProvider>().effective(loc);
 
     return Scaffold(
       appBar: AppBar(
@@ -93,9 +96,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           const SizedBox(width: 8),
                           Text(
                             _isToday
-                                ? '${l.today} — ${DateFormat('MMM d', loc).format(_selectedDay)}'
-                                : DateFormat('EEE, MMM d, yyyy', loc)
-                                    .format(_selectedDay),
+                                ? '${l.today} — ${fmtMMMd(cal, loc, _selectedDay)}'
+                                : fmtEEEMMMdy(cal, loc, _selectedDay),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 14,
@@ -131,7 +133,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 _Section(
                   title: l.recurringTasks,
-                  subtitle: DateFormat('EEEE, MMM d', loc).format(_selectedDay),
+                  subtitle: fmtEEEEMMMd(cal, loc, _selectedDay),
                   tasks: recurringTasks,
                   date: _selectedDay,
                   members: provider.members,
@@ -146,7 +148,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 _Section(
                   title: l.tasks,
-                  subtitle: DateFormat('EEEE, MMM d', loc).format(_selectedDay),
+                  subtitle: fmtEEEEMMMd(cal, loc, _selectedDay),
                   tasks: oneDayTasks,
                   date: _selectedDay,
                   members: provider.members,
@@ -182,83 +184,99 @@ class _CalendarScreenState extends State<CalendarScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) => Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Drag handle
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Theme.of(ctx).colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 8),
-              // Format toggle
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SegmentedButton<CalendarFormat>(
-                  segments: [
-                    ButtonSegment(
-                        value: CalendarFormat.week,
-                        label: Text(AppLocalizations.of(ctx)!.week)),
-                    ButtonSegment(
-                        value: CalendarFormat.month,
-                        label: Text(AppLocalizations.of(ctx)!.month)),
-                  ],
-                  selected: {format},
-                  onSelectionChanged: (s) =>
-                      setModalState(() => format = s.first),
-                ),
-              ),
-              const SizedBox(height: 8),
-              TableCalendar(
-                firstDay: DateTime.utc(2020, 1, 1),
-                lastDay: DateTime.utc(2030, 12, 31),
-                focusedDay: focusedDay,
-                selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                calendarFormat: format,
-                eventLoader: (day) => provider.getTasksForDate(day),
-                onDaySelected: (selected, focused) {
-                  setState(() => _selectedDay = selected);
-                  setModalState(() => focusedDay = focused);
-                  Navigator.pop(ctx);
-                },
-                onFormatChanged: (f) => setModalState(() => format = f),
-                onPageChanged: (f) => setModalState(() => focusedDay = f),
-                rowHeight: 44,
-                calendarStyle: CalendarStyle(
-                  markersMaxCount: 4,
-                  markerDecoration: BoxDecoration(
-                    color: Theme.of(ctx).colorScheme.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  selectedDecoration: BoxDecoration(
-                    color: Theme.of(ctx).colorScheme.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  todayDecoration: BoxDecoration(
-                    color: Theme.of(ctx).colorScheme.primaryContainer,
-                    shape: BoxShape.circle,
-                  ),
-                  todayTextStyle: TextStyle(
-                    color: Theme.of(ctx).colorScheme.onPrimaryContainer,
-                    fontWeight: FontWeight.bold,
+      builder: (ctx) {
+        final loc = Localizations.localeOf(ctx).languageCode;
+        final cal = ctx.read<CalendarProvider>().effective(loc);
+        return StatefulBuilder(
+          builder: (ctx, setModalState) => Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Drag handle
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Theme.of(ctx).colorScheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                headerStyle: const HeaderStyle(
-                  formatButtonVisible: false,
-                  titleCentered: true,
-                ),
-              ),
-            ],
+                const SizedBox(height: 8),
+                if (cal == CalendarSystem.ethiopian)
+                  _EthiopianMonthGrid(
+                    selectedDay: _selectedDay,
+                    loc: loc,
+                    eventLoader: (day) => provider.getTasksForDate(day),
+                    onDaySelected: (selected) {
+                      setState(() => _selectedDay = selected);
+                      Navigator.pop(ctx);
+                    },
+                  )
+                else ...[
+                  // Format toggle
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: SegmentedButton<CalendarFormat>(
+                      segments: [
+                        ButtonSegment(
+                            value: CalendarFormat.week,
+                            label: Text(AppLocalizations.of(ctx)!.week)),
+                        ButtonSegment(
+                            value: CalendarFormat.month,
+                            label: Text(AppLocalizations.of(ctx)!.month)),
+                      ],
+                      selected: {format},
+                      onSelectionChanged: (s) =>
+                          setModalState(() => format = s.first),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TableCalendar(
+                    firstDay: DateTime.utc(2020, 1, 1),
+                    lastDay: DateTime.utc(2030, 12, 31),
+                    focusedDay: focusedDay,
+                    selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+                    calendarFormat: format,
+                    eventLoader: (day) => provider.getTasksForDate(day),
+                    onDaySelected: (selected, focused) {
+                      setState(() => _selectedDay = selected);
+                      setModalState(() => focusedDay = focused);
+                      Navigator.pop(ctx);
+                    },
+                    onFormatChanged: (f) => setModalState(() => format = f),
+                    onPageChanged: (f) => setModalState(() => focusedDay = f),
+                    rowHeight: 44,
+                    calendarStyle: CalendarStyle(
+                      markersMaxCount: 4,
+                      markerDecoration: BoxDecoration(
+                        color: Theme.of(ctx).colorScheme.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      selectedDecoration: BoxDecoration(
+                        color: Theme.of(ctx).colorScheme.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      todayDecoration: BoxDecoration(
+                        color: Theme.of(ctx).colorScheme.primaryContainer,
+                        shape: BoxShape.circle,
+                      ),
+                      todayTextStyle: TextStyle(
+                        color: Theme.of(ctx).colorScheme.onPrimaryContainer,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    headerStyle: const HeaderStyle(
+                      formatButtonVisible: false,
+                      titleCentered: true,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -466,6 +484,199 @@ class _MemberAggregateBar extends StatelessWidget {
             ),
           );
         }).toList(),
+      ),
+    );
+  }
+}
+
+// ── Ethiopian month grid ──────────────────────────────────────────────────
+// table_calendar paginates by Gregorian month, so an Ethiopian month would
+// split across two pages. This grid paginates by Ethiopian month instead:
+// each cell maps its Ethiopian day back to the real date for selection,
+// today/selected highlighting and task markers. Weekdays are the same real
+// days, so the column labels reuse intl (Sunday-first, matching table_calendar).
+
+class _EthiopianMonthGrid extends StatefulWidget {
+  final DateTime selectedDay;
+  final String loc;
+  final List<Task> Function(DateTime) eventLoader;
+  final void Function(DateTime) onDaySelected;
+
+  const _EthiopianMonthGrid({
+    required this.selectedDay,
+    required this.loc,
+    required this.eventLoader,
+    required this.onDaySelected,
+  });
+
+  @override
+  State<_EthiopianMonthGrid> createState() => _EthiopianMonthGridState();
+}
+
+class _EthiopianMonthGridState extends State<_EthiopianMonthGrid> {
+  late EthiopianDate _month; // the shown month; day is unused (always 1)
+
+  @override
+  void initState() {
+    super.initState();
+    final e = toEthiopian(widget.selectedDay);
+    _month = EthiopianDate(e.year, e.month, 1);
+  }
+
+  void _step(int delta) {
+    var y = _month.year;
+    var m = _month.month + delta;
+    if (m > 13) {
+      m = 1;
+      y++;
+    } else if (m < 1) {
+      m = 13;
+      y--;
+    }
+    setState(() => _month = EthiopianDate(y, m, 1));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final loc = widget.loc;
+    final firstG = fromEthiopian(_month.year, _month.month, 1);
+    final leading = firstG.weekday % 7; // Sun=0 .. Sat=6
+    final length = etMonthLength(_month.year, _month.month);
+    final weekdays = [
+      for (var i = 0; i < 7; i++)
+        DateFormat.E(loc).format(DateTime(2024, 1, 7 + i)), // 7 Jan 2024 = Sun
+    ];
+
+    final cells = <Widget>[
+      for (var i = 0; i < leading; i++) const SizedBox(),
+    ];
+    for (var d = 1; d <= length; d++) {
+      final g = fromEthiopian(_month.year, _month.month, d);
+      cells.add(_EtDayCell(
+        day: d,
+        selected: isSameDay(g, widget.selectedDay),
+        today: isSameDay(g, DateTime.now()),
+        hasEvents: widget.eventLoader(g).isNotEmpty,
+        onTap: () => widget.onDaySelected(g),
+      ));
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.chevron_left),
+                onPressed: () => _step(-1),
+              ),
+              Expanded(
+                child: Text(
+                  etMonthYearLabel(_month.year, _month.month, loc),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.chevron_right),
+                onPressed: () => _step(1),
+              ),
+            ],
+          ),
+          Row(
+            children: weekdays
+                .map((w) => Expanded(
+                      child: Center(
+                        child: Text(
+                          w,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ))
+                .toList(),
+          ),
+          const SizedBox(height: 4),
+          GridView.count(
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            children: cells,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EtDayCell extends StatelessWidget {
+  final int day;
+  final bool selected, today, hasEvents;
+  final VoidCallback onTap;
+
+  const _EtDayCell({
+    required this.day,
+    required this.selected,
+    required this.today,
+    required this.hasEvents,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final bg = selected
+        ? cs.primary
+        : today
+            ? cs.primaryContainer
+            : null;
+    final fg = selected
+        ? cs.onPrimary
+        : today
+            ? cs.onPrimaryContainer
+            : cs.onSurface;
+    return InkWell(
+      onTap: onTap,
+      customBorder: const CircleBorder(),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: Text(
+              '$day',
+              style: TextStyle(
+                color: fg,
+                fontWeight: (selected || today) ? FontWeight.bold : null,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 6,
+            child: hasEvents
+                ? Container(
+                    width: 5,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: selected ? cs.onPrimary : cs.primary,
+                      shape: BoxShape.circle,
+                    ),
+                  )
+                : null,
+          ),
+        ],
       ),
     );
   }

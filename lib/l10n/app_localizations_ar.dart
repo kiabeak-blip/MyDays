@@ -33,6 +33,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get starsThisWeek => 'النجوم هذا الأسبوع';
 
   @override
+  String get calendar => 'التقويم';
+
+  @override
+  String get calendarGregorian => 'الميلادي';
+
+  @override
+  String get calendarEthiopian => 'الإثيوبي';
+
+  @override
   String get today => 'اليوم';
 
   @override
