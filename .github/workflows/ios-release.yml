@@ -1,0 +1,75 @@
+name: iOS release (App Store Connect)
+
+# Manual trigger only: open Actions -> "iOS release" -> Run workflow (branch: main).
+# Mirrors the ios-workflow in codemagic.yaml, using codemagic-cli-tools on a free
+# GitHub-hosted macOS runner. Uploads the signed build to TestFlight; you still
+# create the version + Submit for Review in App Store Connect.
+on:
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      BUNDLE_ID: com.mydays.app
+      APP_STORE_APPLE_ID: "6776810300"
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      CERTIFICATE_PRIVATE_KEY: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Codemagic CLI tools
+        run: pip install codemagic-cli-tools
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.8
+          channel: stable
+          cache: true
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: CocoaPods install
+        run: find . -name "Podfile" -execdir pod install \;
+
+      - name: Set up code signing (fetch + create distribution cert/profile)
+        run: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles
+
+      - name: Build signed IPA (auto build number from TestFlight)
+        run: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || true)
+          if [ -n "$LATEST" ]; then
+            echo "Latest TestFlight build: $LATEST -> building $((LATEST + 1))"
+            flutter build ipa --release --build-number=$((LATEST + 1))
+          else
+            echo "No TestFlight build number; using pubspec build number."
+            flutter build ipa --release
+          fi
+
+      - name: Publish to TestFlight
+        run: |
+          app-store-connect publish \
+            --path "build/ios/ipa/*.ipa" \
+            --testflight
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-ipa
+          path: build/ios/ipa/*.ipa
+          if-no-files-found: ignore
