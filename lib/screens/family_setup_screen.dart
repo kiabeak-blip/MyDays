@@ -357,16 +357,14 @@ class _JoinFamilyTabState extends State<_JoinFamilyTab> {
     }
     setState(() { _lookingUp = true; _error = null; _availableMembers = null; });
 
-    final settings = await _svc.findFamilyByCode(code);
+    final invite = await _svc.lookupInvite(code);
     if (!mounted) return;
-    if (settings == null) {
+    if (invite == null) {
       setState(() { _lookingUp = false; _error = AppLocalizations.of(context)!.codeNotFound; });
       return;
     }
 
-    final available = await _svc.getAvailableMembers(settings.familyId);
-    if (!mounted) return;
-    setState(() { _lookingUp = false; _availableMembers = available; });
+    setState(() { _lookingUp = false; _availableMembers = invite.openMembers; });
   }
 
   Future<void> _join(String memberId) async {

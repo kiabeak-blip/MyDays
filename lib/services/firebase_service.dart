@@ -35,6 +35,14 @@ class FamilySettings {
       };
 }
 
+/// Result of resolving an invite code: the family to join and the profiles
+/// still open to claim (name/emoji/colour only — no account data).
+class InviteLookup {
+  final String familyId;
+  final List<FamilyMember> openMembers;
+  const InviteLookup({required this.familyId, required this.openMembers});
+}
+
 class FirebaseService {
   final _db = FirebaseFirestore.instance;
 
@@ -54,22 +62,47 @@ class FirebaseService {
     return settings;
   }
 
-  Future<FamilySettings?> findFamilyByCode(String code) async {
-    final q = await _db
-        .collection('families')
-        .where('inviteCode', isEqualTo: code.toUpperCase())
-        .limit(1)
-        .get();
-    if (q.docs.isEmpty) return null;
-    final doc = q.docs.first;
-    final data = doc.data();
-    return FamilySettings(
-      familyId: doc.id,
-      name: data['name'] as String,
-      inviteCode: data['inviteCode'] as String,
-      allowChildAddTasks: data['allowChildAddTasks'] as bool? ?? false,
-      ownerUid: data['ownerUid'] as String,
+  // ── Invites ─────────────────────────────────────────────────────────────
+  // A joiner resolves a code against invites/{CODE}, which exposes only the
+  // family id and the unclaimed profiles. The families and members collections
+  // stay unreadable to non-members, so codes and other families are never
+  // listable.
+
+  Future<InviteLookup?> lookupInvite(String code) async {
+    final doc =
+        await _db.collection('invites').doc(code.trim().toUpperCase()).get();
+    if (!doc.exists) return null;
+    final data = doc.data()!;
+    final members = (data['openMembers'] as List? ?? const [])
+        .map((m) => FamilyMember.fromJson(Map<String, dynamic>.from(m as Map)))
+        .toList();
+    return InviteLookup(
+      familyId: data['familyId'] as String,
+      openMembers: members,
     );
+  }
+
+  /// Rebuilds the public invite roster from the family's current members.
+  /// Called whenever members change so the joinable list stays in step.
+  Future<void> syncInvite(String familyId) async {
+    final fam = await _db.collection('families').doc(familyId).get();
+    if (!fam.exists) return;
+    final code = (fam.data()!['inviteCode'] as String).toUpperCase();
+    final snap = await _db.collection('families/$familyId/members').get();
+    final open = snap.docs
+        .map((d) => FamilyMember.fromJson(d.data()))
+        .where((m) => m.uid == null)
+        .map((m) => {
+              'id': m.id,
+              'name': m.name,
+              'emoji': m.emoji,
+              'colorValue': m.colorValue,
+            })
+        .toList();
+    await _db.collection('invites').doc(code).set({
+      'familyId': familyId,
+      'openMembers': open,
+    });
   }
 
   Stream<FamilySettings?> watchFamily(String familyId) =>
@@ -121,23 +154,21 @@ class FirebaseService {
     return FamilyMember.fromJson(doc.data()!);
   }
 
-  Future<void> setMember(String familyId, FamilyMember member) =>
-      _db.collection('families/$familyId/members').doc(member.id).set(member.toJson());
+  Future<void> setMember(String familyId, FamilyMember member) async {
+    await _db
+        .collection('families/$familyId/members')
+        .doc(member.id)
+        .set(member.toJson());
+    await syncInvite(familyId);
+  }
 
-  Future<void> deleteMember(String familyId, String memberId) =>
-      _db.collection('families/$familyId/members').doc(memberId).delete();
+  Future<void> deleteMember(String familyId, String memberId) async {
+    await _db.collection('families/$familyId/members').doc(memberId).delete();
+    await syncInvite(familyId);
+  }
 
   Future<void> updateMemberUid(String familyId, String memberId, String? uid) =>
       _db.collection('families/$familyId/members').doc(memberId).update({'uid': uid});
-
-  /// Members that don't yet have a linked account (available for joining)
-  Future<List<FamilyMember>> getAvailableMembers(String familyId) async {
-    final snap = await _db.collection('families/$familyId/members').get();
-    return snap.docs
-        .map((d) => FamilyMember.fromJson(d.data()))
-        .where((m) => m.uid == null)
-        .toList();
-  }
 
   // ── Tasks ───────────────────────────────────────────────────────────────
 

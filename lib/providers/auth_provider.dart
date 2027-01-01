@@ -222,17 +222,17 @@ class AuthProvider extends ChangeNotifier {
   Future<String?> joinFamily(String code, String memberId) async {
     if (_user == null) return 'Not signed in';
     try {
-      final settings = await _svc.findFamilyByCode(code);
-      if (settings == null) return 'Invalid invite code';
-      await _svc.updateMemberUid(settings.familyId, memberId, _user!.uid);
-      await _svc.setUserRecord(_user!.uid, settings.familyId, memberId);
-      _familyId = settings.familyId;
-      _memberId = memberId;
-      _role = MemberRole.child;
-      _allowChildAddTasks = settings.allowChildAddTasks;
-      _status = AuthStatus.ready;
-      notifyListeners();
-      return null;
+      final invite = await _svc.lookupInvite(code);
+      if (invite == null) return 'Invalid invite code';
+      await _svc.updateMemberUid(invite.familyId, memberId, _user!.uid);
+      await _svc.setUserRecord(_user!.uid, invite.familyId, memberId);
+      // Drop the claimed profile from the public roster (best-effort).
+      try {
+        await _svc.syncInvite(invite.familyId);
+      } catch (_) {}
+      // Load role + live family settings and start the family subscription.
+      await _loadFamily(_user!.uid);
+      return _loadError;
     } catch (e) {
       return e.toString();
     }

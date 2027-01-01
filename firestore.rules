@@ -3,32 +3,109 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Each user can only read/write their own user -> family/member mapping
-    match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    // ── Helpers ──────────────────────────────────────────────────────────
+
+    function signedIn() {
+      return request.auth != null;
     }
 
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasUserDoc() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function familyDoc(familyId) {
+      return get(/databases/$(database)/documents/families/$(familyId)).data;
+    }
+
+    function isOwner(familyId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/families/$(familyId))
+        && familyDoc(familyId).ownerUid == request.auth.uid;
+    }
+
+    // A caller belongs to a family only when the member their own user record
+    // points at is claimed by their uid. The user record is self-written and
+    // grants nothing on its own — the member doc's uid, which an outsider
+    // cannot write, is the real proof of membership.
+    function memberDoc(familyId) {
+      return get(/databases/$(database)/documents/families/$(familyId)/members/$(userDoc().memberId)).data;
+    }
+
+    function isMember(familyId) {
+      return hasUserDoc()
+        && userDoc().familyId == familyId
+        && exists(/databases/$(database)/documents/families/$(familyId)/members/$(userDoc().memberId))
+        && memberDoc(familyId).uid == request.auth.uid;
+    }
+
+    // The owner is always treated as a full parent, which also covers the brief
+    // window during family creation before the owner's own user/member docs exist.
+    function isFamilyMember(familyId) {
+      return isMember(familyId) || isOwner(familyId);
+    }
+
+    function isParent(familyId) {
+      return isOwner(familyId) || (isMember(familyId) && memberDoc(familyId).role == 'parent');
+    }
+
+    // ── User → family mapping (self only) ────────────────────────────────
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ── Public invite roster: gettable by code, never listable ───────────
+    // Holds only { familyId, openMembers:[{id,name,emoji,colorValue}] } so a
+    // joiner can resolve an invite code and pick an unclaimed profile without
+    // the families or members collections being readable.
+
+    match /invites/{code} {
+      allow get:  if signedIn();
+      allow list: if false;
+
+      allow create: if isParent(request.resource.data.familyId);
+      allow update: if isParent(resource.data.familyId)
+                    && request.resource.data.familyId == resource.data.familyId;
+      allow delete: if isParent(resource.data.familyId);
+    }
+
+    // ── Families ─────────────────────────────────────────────────────────
+
     match /families/{familyId} {
-      // Any signed-in user can read family settings (needed to look up
-      // a family by invite code before joining, and to load family data).
-      allow read: if request.auth != null;
-
-      // Anyone signed in can create a family, becoming its owner.
-      allow create: if request.auth != null
+      allow read:   if isFamilyMember(familyId);
+      allow create: if signedIn()
                     && request.resource.data.ownerUid == request.auth.uid;
-
-      // Only the owner can update family-level settings.
-      allow update: if request.auth != null
-                    && resource.data.ownerUid == request.auth.uid;
-
+      allow update: if isParent(familyId);
       allow delete: if false;
 
       match /members/{memberId} {
-        allow read, write: if request.auth != null;
+        allow read:   if isFamilyMember(familyId);
+        allow create: if isParent(familyId);
+
+        // Parents edit members; a joiner may CLAIM an unclaimed profile by
+        // setting only its uid to their own. The claim cannot change the role,
+        // so no one can promote themselves to parent.
+        allow update: if isParent(familyId)
+          || (resource.data.uid == null
+              && request.resource.data.uid == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid']));
+
+        // Parents remove members; a user may remove their own profile.
+        allow delete: if isParent(familyId)
+          || resource.data.uid == request.auth.uid;
       }
 
       match /tasks/{taskId} {
-        allow read, write: if request.auth != null;
+        allow read:   if isFamilyMember(familyId);
+        allow create: if isParent(familyId)
+                      || (isMember(familyId) && familyDoc(familyId).allowChildAddTasks == true);
+        allow update: if isFamilyMember(familyId);
+        allow delete: if isParent(familyId);
       }
     }
   }
