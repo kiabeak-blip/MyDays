@@ -8,10 +8,11 @@
 //
 // Requires: npm i firebase-admin  (run from a scratch folder, not the app).
 
-const admin = require('firebase-admin');
+const { initializeApp, applicationDefault } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
 
-admin.initializeApp({ projectId: 'mydays-84ed9' });
-const db = admin.firestore();
+initializeApp({ credential: applicationDefault(), projectId: 'mydays-84ed9' });
+const db = getFirestore();
 
 (async () => {
   const families = await db.collection('families').get();
