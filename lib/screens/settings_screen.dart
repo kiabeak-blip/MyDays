@@ -436,13 +436,14 @@ class _InviteCodeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: FirebaseService().watchFamily(familyId).first,
+    final l = AppLocalizations.of(context)!;
+    return StreamBuilder(
+      stream: FirebaseService().watchFamily(familyId),
       builder: (context, snap) {
         final code = snap.data?.inviteCode ?? '——————';
         return ListTile(
           leading: const Icon(Icons.qr_code_outlined),
-          title: Text(AppLocalizations.of(context)!.inviteCode),
+          title: Text(l.inviteCode),
           subtitle: Text(
             code,
             style: const TextStyle(
@@ -451,20 +452,55 @@ class _InviteCodeTile extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 letterSpacing: 4),
           ),
-          trailing: IconButton(
-            icon: const Icon(Icons.copy_outlined),
-            tooltip: AppLocalizations.of(context)!.copyCode,
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: code));
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                    content:
-                        Text(AppLocalizations.of(context)!.inviteCodeCopied)),
-              );
-            },
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.copy_outlined),
+                tooltip: l.copyCode,
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: code));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l.inviteCodeCopied)),
+                  );
+                },
+              ),
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                tooltip: l.regenerateCode,
+                onPressed: () => _confirmRegenerate(context),
+              ),
+            ],
           ),
         );
       },
+    );
+  }
+
+  Future<void> _confirmRegenerate(BuildContext context) async {
+    final l = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.regenerateCode),
+        content: Text(l.regenerateCodeConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.regenerate),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    await FirebaseService().replaceInviteCode(familyId);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l.regenerateCodeDone)),
     );
   }
 }

@@ -380,6 +380,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteCodeCopied => 'Invite code copied!';
 
   @override
+  String get regenerateCode => 'Regenerate code';
+
+  @override
+  String get regenerate => 'Regenerate';
+
+  @override
+  String get regenerateCodeConfirm =>
+      'This creates a new invite code and makes the old one stop working. Anyone who only has the old code won\'t be able to join.';
+
+  @override
+  String get regenerateCodeDone => 'New invite code created';
+
+  @override
   String get admin => 'Admin';
 
   @override

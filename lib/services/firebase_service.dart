@@ -91,7 +91,9 @@ class FirebaseService {
     final snap = await _db.collection('families/$familyId/members').get();
     final open = snap.docs
         .map((d) => FamilyMember.fromJson(d.data()))
-        .where((m) => m.uid == null)
+        // Only unclaimed NON-parent profiles are joinable with a code; a parent
+        // must promote a joined member (see firestore.rules member claim).
+        .where((m) => m.uid == null && !m.isParent)
         .map((m) => {
               'id': m.id,
               'name': m.name,
@@ -120,6 +122,21 @@ class FirebaseService {
 
   Future<void> updateAllowChildAddTasks(String familyId, bool value) =>
       _db.collection('families').doc(familyId).update({'allowChildAddTasks': value});
+
+  /// Replaces the family's invite code: the old code stops working immediately.
+  /// Returns the new code. Parents only (enforced by rules).
+  Future<String> replaceInviteCode(String familyId) async {
+    final fam = await _db.collection('families').doc(familyId).get();
+    if (!fam.exists) throw StateError('family $familyId not found');
+    final oldCode = (fam.data()!['inviteCode'] as String).toUpperCase();
+    final newCode = _generateCode();
+    await _db.collection('families').doc(familyId).update({'inviteCode': newCode});
+    await syncInvite(familyId); // writes invites/{newCode}
+    if (newCode != oldCode) {
+      await _db.collection('invites').doc(oldCode).delete();
+    }
+    return newCode;
+  }
 
   // ── User↔Family mapping ─────────────────────────────────────────────────
 

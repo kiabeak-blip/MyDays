@@ -780,6 +780,30 @@ abstract class AppLocalizations {
   /// **'Invite code copied!'**
   String get inviteCodeCopied;
 
+  /// No description provided for @regenerateCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate code'**
+  String get regenerateCode;
+
+  /// No description provided for @regenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get regenerate;
+
+  /// No description provided for @regenerateCodeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This creates a new invite code and makes the old one stop working. Anyone who only has the old code won\'t be able to join.'**
+  String get regenerateCodeConfirm;
+
+  /// No description provided for @regenerateCodeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'New invite code created'**
+  String get regenerateCodeDone;
+
   /// No description provided for @admin.
   ///
   /// In en, this message translates to:

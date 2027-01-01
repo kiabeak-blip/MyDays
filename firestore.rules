@@ -91,11 +91,13 @@ service cloud.firestore {
         allow read:   if isFamilyMember(familyId);
         allow create: if isParent(familyId);
 
-        // Parents edit members; a joiner may CLAIM an unclaimed profile by
-        // setting only its uid to their own. The claim cannot change the role,
-        // so no one can promote themselves to parent.
+        // Parents edit members; a joiner may CLAIM an unclaimed NON-parent
+        // profile by setting only its uid to their own. Parent profiles cannot
+        // be claimed with a code (a parent must promote a joined member), and
+        // the claim cannot change the role, so no one self-promotes to parent.
         allow update: if isParent(familyId)
           || (resource.data.uid == null
+              && resource.data.role != 'parent'
               && request.resource.data.uid == request.auth.uid
               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid']));
 

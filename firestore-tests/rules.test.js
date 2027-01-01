@@ -27,6 +27,7 @@ const M_PARENT = 'm_parent';
 const M_PARENT2 = 'm_parent2';
 const M_CHILD = 'm_child';
 const M_OPEN = 'm_open';
+const M_OPEN_PARENT = 'm_open_parent';
 
 let testEnv;
 
@@ -80,6 +81,9 @@ beforeEach(async () => {
     });
     await setDoc(doc(db, `families/${FAMILY}/members/${M_OPEN}`), {
       id: M_OPEN, name: 'Open', emoji: '🧒', colorValue: 3, role: 'child', uid: null,
+    });
+    await setDoc(doc(db, `families/${FAMILY}/members/${M_OPEN_PARENT}`), {
+      id: M_OPEN_PARENT, name: 'OpenParent', emoji: '👤', colorValue: 6, role: 'parent', uid: null,
     });
     await setDoc(doc(db, `users/${OWNER}`), { familyId: FAMILY, memberId: M_PARENT });
     await setDoc(doc(db, `users/${PARENT2}`), { familyId: FAMILY, memberId: M_PARENT2 });
@@ -202,4 +206,23 @@ test('a joiner cannot claim and change role at once', async () => {
 test('a joiner cannot claim an already-claimed profile', async () => {
   const JOINER = 'joiner3_uid';
   await assertFails(updateDoc(doc(asUser(JOINER), `families/${FAMILY}/members/${M_CHILD}`), { uid: JOINER }));
+});
+
+test('a joiner cannot claim an unclaimed PARENT profile with the code', async () => {
+  const JOINER = 'joiner4_uid';
+  await assertFails(updateDoc(doc(asUser(JOINER), `families/${FAMILY}/members/${M_OPEN_PARENT}`), { uid: JOINER }));
+});
+
+// ── Invite-code rotation (parents replace the code) ───────────────────────────
+
+test('a parent can create a new invite doc', async () => {
+  await assertSucceeds(setDoc(doc(asUser(OWNER), 'invites/NEWCODE'), { familyId: FAMILY, openMembers: [] }));
+});
+
+test('a parent can delete the old invite doc', async () => {
+  await assertSucceeds(deleteDoc(doc(asUser(OWNER), `invites/${CODE}`)));
+});
+
+test('an outsider cannot create an invite doc', async () => {
+  await assertFails(setDoc(doc(asUser(OUTSIDER), 'invites/HACKED'), { familyId: FAMILY, openMembers: [] }));
 });

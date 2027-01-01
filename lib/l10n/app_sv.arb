@@ -126,6 +126,10 @@
   "familyColours": "Familjefärger",
   "copyCode": "Kopiera kod",
   "inviteCodeCopied": "Inbjudningskod kopierad!",
+  "regenerateCode": "Skapa ny kod",
+  "regenerate": "Skapa ny",
+  "regenerateCodeConfirm": "Detta skapar en ny inbjudningskod och gör att den gamla slutar fungera. Den som bara har den gamla koden kan inte gå med.",
+  "regenerateCodeDone": "Ny inbjudningskod skapad",
   "admin": "Admin",
 
   "assistant": "Assistent",

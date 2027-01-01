@@ -126,6 +126,10 @@
   "familyColours": "የቤተሰብ ቀለሞች",
   "copyCode": "ኮድ ቅዳ",
   "inviteCodeCopied": "የጥሪ ኮድ ተቀድቷል!",
+  "regenerateCode": "ኮድ እንደገና ፍጠር",
+  "regenerate": "እንደገና ፍጠር",
+  "regenerateCodeConfirm": "ይህ አዲስ የመጋበዣ ኮድ ይፈጥራል፣ አሮጌውም መስራት ያቆማል። አሮጌውን ኮድ ብቻ ያለው ሰው መቀላቀል አይችልም።",
+  "regenerateCodeDone": "አዲስ የመጋበዣ ኮድ ተፈጥሯል",
   "admin": "አስተዳዳሪ",
 
   "assistant": "ረዳት",

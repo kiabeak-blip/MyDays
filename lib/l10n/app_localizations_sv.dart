@@ -379,6 +379,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get inviteCodeCopied => 'Inbjudningskod kopierad!';
 
   @override
+  String get regenerateCode => 'Skapa ny kod';
+
+  @override
+  String get regenerate => 'Skapa ny';
+
+  @override
+  String get regenerateCodeConfirm =>
+      'Detta skapar en ny inbjudningskod och gör att den gamla slutar fungera. Den som bara har den gamla koden kan inte gå med.';
+
+  @override
+  String get regenerateCodeDone => 'Ny inbjudningskod skapad';
+
+  @override
   String get admin => 'Admin';
 
   @override

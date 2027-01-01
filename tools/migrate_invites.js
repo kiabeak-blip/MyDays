@@ -27,7 +27,8 @@ const db = admin.firestore();
     const members = await db.collection(`families/${fam.id}/members`).get();
     const openMembers = members.docs
       .map((d) => d.data())
-      .filter((m) => m.uid == null)
+      // Only unclaimed non-parent profiles are joinable with a code.
+      .filter((m) => m.uid == null && m.role !== 'parent')
       .map((m) => ({
         id: m.id,
         name: m.name,

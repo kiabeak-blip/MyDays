@@ -376,6 +376,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get inviteCodeCopied => 'የጥሪ ኮድ ተቀድቷል!';
 
   @override
+  String get regenerateCode => 'ኮድ እንደገና ፍጠር';
+
+  @override
+  String get regenerate => 'እንደገና ፍጠር';
+
+  @override
+  String get regenerateCodeConfirm =>
+      'ይህ አዲስ የመጋበዣ ኮድ ይፈጥራል፣ አሮጌውም መስራት ያቆማል። አሮጌውን ኮድ ብቻ ያለው ሰው መቀላቀል አይችልም።';
+
+  @override
+  String get regenerateCodeDone => 'አዲስ የመጋበዣ ኮድ ተፈጥሯል';
+
+  @override
   String get admin => 'አስተዳዳሪ';
 
   @override

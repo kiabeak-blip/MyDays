@@ -126,6 +126,10 @@
   "familyColours": "ألوان العائلة",
   "copyCode": "نسخ الرمز",
   "inviteCodeCopied": "تم نسخ رمز الدعوة!",
+  "regenerateCode": "إنشاء رمز جديد",
+  "regenerate": "إنشاء جديد",
+  "regenerateCodeConfirm": "سيؤدي هذا إلى إنشاء رمز دعوة جديد وإيقاف الرمز القديم. لن يتمكن من لديه الرمز القديم فقط من الانضمام.",
+  "regenerateCodeDone": "تم إنشاء رمز دعوة جديد",
   "admin": "مشرف",
 
   "assistant": "المساعد",

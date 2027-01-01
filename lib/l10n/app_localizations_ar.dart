@@ -378,6 +378,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inviteCodeCopied => 'تم نسخ رمز الدعوة!';
 
   @override
+  String get regenerateCode => 'إنشاء رمز جديد';
+
+  @override
+  String get regenerate => 'إنشاء جديد';
+
+  @override
+  String get regenerateCodeConfirm =>
+      'سيؤدي هذا إلى إنشاء رمز دعوة جديد وإيقاف الرمز القديم. لن يتمكن من لديه الرمز القديم فقط من الانضمام.';
+
+  @override
+  String get regenerateCodeDone => 'تم إنشاء رمز دعوة جديد';
+
+  @override
   String get admin => 'مشرف';
 
   @override
