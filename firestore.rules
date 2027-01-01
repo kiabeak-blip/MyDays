@@ -80,7 +80,11 @@ service cloud.firestore {
       allow read:   if isFamilyMember(familyId);
       allow create: if signedIn()
                     && request.resource.data.ownerUid == request.auth.uid;
-      allow update: if isParent(familyId);
+      // Parents may update family settings, but only the owner may change ownerUid
+      // (otherwise any parent could seize the family).
+      allow update: if isParent(familyId)
+                    && (request.resource.data.ownerUid == resource.data.ownerUid
+                        || isOwner(familyId));
       allow delete: if false;
 
       match /members/{memberId} {

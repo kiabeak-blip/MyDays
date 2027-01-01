@@ -20,9 +20,11 @@ const { doc, getDoc, setDoc, updateDoc, deleteDoc } = require('firebase/firestor
 const FAMILY = 'fam1';
 const CODE = 'ABC123';
 const OWNER = 'owner_uid';
+const PARENT2 = 'parent2_uid';
 const CHILD = 'child_uid';
 const OUTSIDER = 'outsider_uid';
 const M_PARENT = 'm_parent';
+const M_PARENT2 = 'm_parent2';
 const M_CHILD = 'm_child';
 const M_OPEN = 'm_open';
 
@@ -70,6 +72,9 @@ beforeEach(async () => {
     await setDoc(doc(db, `families/${FAMILY}/members/${M_PARENT}`), {
       id: M_PARENT, name: 'Mom', emoji: '👩', colorValue: 1, role: 'parent', uid: OWNER,
     });
+    await setDoc(doc(db, `families/${FAMILY}/members/${M_PARENT2}`), {
+      id: M_PARENT2, name: 'Dad', emoji: '👨', colorValue: 5, role: 'parent', uid: PARENT2,
+    });
     await setDoc(doc(db, `families/${FAMILY}/members/${M_CHILD}`), {
       id: M_CHILD, name: 'Kid', emoji: '🧒', colorValue: 2, role: 'child', uid: CHILD,
     });
@@ -77,6 +82,7 @@ beforeEach(async () => {
       id: M_OPEN, name: 'Open', emoji: '🧒', colorValue: 3, role: 'child', uid: null,
     });
     await setDoc(doc(db, `users/${OWNER}`), { familyId: FAMILY, memberId: M_PARENT });
+    await setDoc(doc(db, `users/${PARENT2}`), { familyId: FAMILY, memberId: M_PARENT2 });
     await setDoc(doc(db, `users/${CHILD}`), { familyId: FAMILY, memberId: M_CHILD });
     // The outsider forges a user doc pointing at a real member they do NOT own.
     await setDoc(doc(db, `users/${OUTSIDER}`), { familyId: FAMILY, memberId: M_PARENT });
@@ -157,6 +163,18 @@ test('parent can delete a task', async () => {
 
 test('owner can update family settings', async () => {
   await assertSucceeds(updateDoc(doc(asUser(OWNER), `families/${FAMILY}`), { allowChildAddTasks: true }));
+});
+
+test('non-owner parent cannot change ownerUid (take over the family)', async () => {
+  await assertFails(updateDoc(doc(asUser(PARENT2), `families/${FAMILY}`), { ownerUid: PARENT2 }));
+});
+
+test('non-owner parent can still update other settings', async () => {
+  await assertSucceeds(updateDoc(doc(asUser(PARENT2), `families/${FAMILY}`), { allowChildAddTasks: true }));
+});
+
+test('owner can change ownerUid (transfer ownership)', async () => {
+  await assertSucceeds(updateDoc(doc(asUser(OWNER), `families/${FAMILY}`), { ownerUid: PARENT2 }));
 });
 
 // ── Joining ──────────────────────────────────────────────────────────────────
